@@ -39,9 +39,10 @@
   function addUser(text) {
     chat.appendChild(h("div", { class: "msg me" }, [h("span", { text: text })]));
   }
-  function addBot(nodes) {
+  function addBot(nodes, still) {
     var m = h("div", { class: "msg bot" }, nodes);
     chat.appendChild(m);
+    if (still) { chat.scrollTop = 0; return m; }   // a start screen stays at the top and never auto-scrolls
     requestAnimationFrame(function () { m.scrollIntoView({ block: "start" }); });
     // answers grow after they first appear (documents, details): keep the top of the answer in view for a moment, unless the reader scrolls
     if (window.ResizeObserver) {
@@ -53,6 +54,7 @@
     return m;
   }
   function chips(list, cls) {
+    if (!list.length) return h("span", { class: "none" });
     return h("div", { class: "chips" }, list.map(function (c) {
       return h("button", { class: "chip " + (c.primary ? "primary" : "") + (cls || ""), type: "button", text: c.label, onclick: c.run });
     }));
@@ -80,19 +82,25 @@
   function feedbackRow(entry) {
     var up = h("button", { class: "act", type: "button", text: "Helpful", "aria-pressed": "false" });
     var down = h("button", { class: "act", type: "button", text: "Not helpful", "aria-pressed": "false" });
-    function vote(btn, other, v) {
+    var note = h("span", { class: "fbnote", role: "status", "aria-live": "polite" });
+    var q = state.lastQuery || "";
+    function vote(btn, other, v, msg) {
+      if (btn.getAttribute("aria-pressed") === "true") return;   // pressing the same button again changes nothing
       btn.setAttribute("aria-pressed", "true"); other.setAttribute("aria-pressed", "false");
-      log({ type: "feedback", id: entry.id, v: v, q: state.lastQuery || "" });
+      var l = store.get("lg_log", []).filter(function (r) { return !(r.type === "feedback" && r.id === entry.id && r.q === q); });   // one vote per answer: a changed mind replaces the old vote
+      store.set("lg_log", l);
+      log({ type: "feedback", id: entry.id, v: v, q: q });
+      note.textContent = msg;
     }
-    up.addEventListener("click", function () { vote(up, down, 1); });
-    down.addEventListener("click", function () { vote(down, up, -1); });
+    up.addEventListener("click", function () { vote(up, down, 1, "Thanks. Saved on this device only."); });
+    down.addEventListener("click", function () { vote(down, up, -1, "Thanks. Saved on this device only. Please tell the creator what was missing."); });
     var share = h("button", { class: "act", type: "button", text: "Share", onclick: function () {
       var url = location.origin + location.pathname + "#e=" + entry.id;
       var text = entry.title + ": " + entry.answer;
       if (navigator.share) navigator.share({ title: entry.title, text: text, url: url }).catch(function () {});
       else if (navigator.clipboard) navigator.clipboard.writeText(text + "\n" + url).then(function () { share.textContent = "Copied"; });
     } });
-    return h("div", { class: "actions" }, [up, down, share]);
+    return h("div", { class: "actions" }, [up, down, share, note]);
   }
   function entryCard(e, extra) {
     var kids = [];
@@ -176,6 +184,7 @@
     q = String(q || "").trim(); if (!q) return;
     addUser(q);
     state.lastQuery = q;
+    (state.asked = state.asked || {})[q.replace(/\?$/, "").trim().toLowerCase()] = 1;
     var it = S.intent(q);
     if (it === "greet") return addBot([h("article", { class: "card" }, [h("p", { text: "Hello! I explain Lions in plain words: what it is, what Lions do, how to join, and the rules and meetings behind it. What would you like to know?" })]), chips(starters())]);
     if (it === "thanks") return addBot([h("article", { class: "card" }, [h("p", { text: "You're welcome. Ask me anything else about Lions." })]), chips(starters().slice(0, 3))]);
@@ -395,7 +404,9 @@
     ], m = [
       "How do I start a Leo club?", "What is the Global Service Team?", "How do I grow my club's membership?", "How is Lions organised?", "What do LCIF grants pay for?"
     ];
-    return (state.mode === "member" ? m : n).map(function (q) { return askChip(q.replace(/\?$/, "").toLowerCase(), q); });
+    var asked = state.asked || {};
+    return (state.mode === "member" ? m : n).filter(function (q) { return !asked[q.replace(/\?$/, "").toLowerCase()]; })
+      .map(function (q) { return askChip(q.replace(/\?$/, "").toLowerCase(), q); });
   }
 
   var ROLESP = null;
@@ -463,8 +474,7 @@
       ].map(function (t) { return tile(t[0], t[1], function () { ask(t[2]); }); })),
       chips([{ label: "Forms, guides and videos", run: openLibrary }, { label: "Browse all topics", run: openTopics }, { label: "2-minute tour", run: startTour }, { label: "See the chat bubble", run: function () { window.open("bubble.html", "_blank", "noopener"); } }])
     ]);
-    addBot([hero, why, me]);
-    chat.scrollTop = 0;
+    addBot([hero, why, me], true);
   }
   function navState() { var b = document.getElementById("backBtn"); if (b) b.disabled = !chat.querySelector(".msg.me"); }
   function goBack() {
@@ -475,7 +485,7 @@
     state.last = null; navState();
     var last = chat.lastElementChild; if (last) last.scrollIntoView({ block: "start" });
   }
-  function startOver() { chat.innerHTML = ""; state.last = null; welcome(); navState(); }
+  function startOver() { chat.innerHTML = ""; state.last = null; state.asked = {}; state.tour = -1; welcome(); navState(); }
   (function () {
     var b = document.getElementById("backBtn"), r = document.getElementById("resetBtn");
     if (b) b.addEventListener("click", goBack); if (r) r.addEventListener("click", startOver);
@@ -510,8 +520,7 @@
        ["Our foundation", "LCIF and the grants it funds", "What is LCIF?"]].forEach(function (t) { grid.appendChild(tile(t[0], t[1], function () { ask(t[2]); })); });
     }
     var foot = [h("div", { class: "grp", text: "Also" }), chips([{ label: "Forms, guides and videos", run: openLibrary }, { label: "Browse all topics", run: openTopics }, { label: "2-minute tour", run: startTour }, { label: "See the chat bubble", run: function () { window.open("bubble.html", "_blank", "noopener"); } }]),];
-    addBot([h("article", { class: "card" }, head.concat([grid]).concat(foot))]);
-    chat.scrollTop = 0;
+    addBot([h("article", { class: "card" }, head.concat([grid]).concat(foot))], true);
   }
 
   /* ---------- guided tour ---------- */
@@ -671,8 +680,12 @@
   function paintMode() { segBtns.forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.mode === state.mode ? "true" : "false"); }); }
   segBtns.forEach(function (b) {
     b.addEventListener("click", function () {
+      var same = state.mode === b.dataset.mode, onStart = chat.querySelectorAll(".msg").length === 1 && chat.querySelector(".msg.bot .tiles, .msg.bot .hero");
       state.mode = b.dataset.mode; store.set("lg_mode", state.mode); paintMode();
-      welcome(chat.querySelectorAll(".msg").length > 1);
+      if (same && onStart) return;   // already looking at this tab's start screen: nothing to redo
+      state.asked = {}; state.tour = -1;
+      welcome();
+      chat.scrollTop = 0;
     });
   });
   paintMode();
