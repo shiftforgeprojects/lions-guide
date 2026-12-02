@@ -42,7 +42,7 @@
   function addBot(nodes, still) {
     var m = h("div", { class: "msg bot" }, nodes);
     chat.appendChild(m);
-    if (still) { chat.scrollTop = 0; return m; }   // a start screen stays at the top and never auto-scrolls
+    if (still) { chat.scrollTo({ top: 0, behavior: "instant" }); return m; }   // a start screen stays at the top and never auto-scrolls
     requestAnimationFrame(function () { m.scrollIntoView({ block: "start" }); });
     // answers grow after they first appear (documents, details): keep the top of the answer in view for a moment, unless the reader scrolls
     if (window.ResizeObserver) {
@@ -123,7 +123,7 @@
     return list.length ? [h("div", { class: "lead", text: "Go deeper" }), chips(list)] : [];
   }
   function passageCards(ps, bare) {
-    var seenDoc = {}, one = ps.filter(function (p) { var id = p.chunk.doc.id; if (seenDoc[id]) return false; seenDoc[id] = 1; return true; });   // one passage per document
+    var seenDoc = {}, one = ps.filter(function (p) { var id = p.chunk.doc.id, tt = p.chunk.doc.t; if (seenDoc[id] || seenDoc["t:" + tt]) return false; seenDoc[id] = 1; seenDoc["t:" + tt] = 1; return true; });   // one passage per document
     return h(bare ? "div" : "article", { class: bare ? "" : "card" }, (bare ? [] : [h("span", { class: "cat", text: "From lionsclubs.org" })]).concat(one.map(function (p) {
       var c = p.chunk, pdf = c.doc.kind === "pdf" || /\.pdf($|\?)/i.test(c.doc.u || "");
       var where = [c.h && c.h !== c.doc.t ? c.h : null, pdf && c.p ? "page " + c.p : null].filter(Boolean).join(" \u00b7 ");   // web pages have no page numbers
@@ -224,6 +224,12 @@
       if (top && preferDocs(q, res, ps)) top = null;
       // A form, guide or page whose title matches the question beats a weak written answer.
       if (top && res.results[0].qsim < 0.5 && libHits.length && libHits[0].sc >= 6) top = null;
+      // Beside a written answer, show original wording only from that answer's own sources, or (if it has none) from pages that match closely.
+      if (top) {
+        var own = {}; (top.src || []).forEach(function (id) { var sx = KB.sources[id]; if (sx) own[sx.url.replace(/^https?:\/\/(www\.)?/, "")] = 1; });
+        var mine = ps.filter(function (p) { return own[(p.chunk.doc.u || "").replace(/^https?:\/\/(www\.)?/, "")]; });
+        ps = (top.src || []).length ? mine : ps.filter(function (p) { return p.coverage >= 0.75; });
+      }
       if (top) {
         state.last = top;
         if (!res.confident) {
@@ -687,7 +693,7 @@
       if (same && onStart) return;   // already looking at this tab's start screen: nothing to redo
       state.asked = {}; state.tour = -1;
       welcome();
-      chat.scrollTop = 0;
+      chat.scrollTo({ top: 0, behavior: "instant" });
     });
   });
   paintMode();
