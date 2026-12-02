@@ -123,13 +123,15 @@
     return list.length ? [h("div", { class: "lead", text: "Go deeper" }), chips(list)] : [];
   }
   function passageCards(ps, bare) {
-    return h(bare ? "div" : "article", { class: bare ? "" : "card" }, (bare ? [] : [h("span", { class: "cat", text: "From the documents" })]).concat(ps.map(function (p) {
-      var c = p.chunk, where = [c.h && c.h !== c.doc.t ? c.h : null, c.p ? "page " + c.p : null].filter(Boolean).join(" · ");
+    var seenDoc = {}, one = ps.filter(function (p) { var id = p.chunk.doc.id; if (seenDoc[id]) return false; seenDoc[id] = 1; return true; });   // one passage per document
+    return h(bare ? "div" : "article", { class: bare ? "" : "card" }, (bare ? [] : [h("span", { class: "cat", text: "From lionsclubs.org" })]).concat(one.map(function (p) {
+      var c = p.chunk, pdf = c.doc.kind === "pdf" || /\.pdf($|\?)/i.test(c.doc.u || "");
+      var where = [c.h && c.h !== c.doc.t ? c.h : null, pdf && c.p ? "page " + c.p : null].filter(Boolean).join(" \u00b7 ");   // web pages have no page numbers
       return h("div", { class: "pass" }, [
         h("b", { text: c.doc.t }),
         where ? h("div", { class: "where", text: where }) : null,
         h("p", { text: p.excerpt }),
-        h("div", { class: "srcs" }, [h("a", { class: "src", href: c.doc.u, target: "_blank", rel: "noopener" }, [badge(c.doc.tier), h("span", { text: "Open the full document" })])])
+        h("div", { class: "srcs" }, [h("a", { class: "src", href: c.doc.u, target: "_blank", rel: "noopener" }, [badge(c.doc.tier), h("span", { text: pdf ? "Open the full document" : "Read the full page" })])])
       ]);
     })));
   }
@@ -165,7 +167,7 @@
     return Promise.all(ds.docs.map(function (d) {
       return loadDoc(d.doc.id).then(function (data) {
         if (!data) return [];
-        return data.chunks.map(function (c) { return { doc: { id: d.doc.id, t: data.t, u: data.u, tier: data.tier }, h: c.h, p: c.p, t: c.t }; });
+        return data.chunks.map(function (c) { return { doc: { id: d.doc.id, t: data.t, u: data.u, tier: data.tier, kind: data.kind }, h: c.h, p: c.p, t: c.t }; });
       });
     })).then(function (parts) { return S.passageSearch([].concat.apply([], parts), q, 3); });
   }
@@ -237,11 +239,11 @@
       } else if (ps.length) state.last = null;
       if (ps.length) {
         if (top) {   // a written answer already exists: keep the exact passages one tap away so the phone screen stays short
-          var det = h("details", { class: "card docs", open: "" }, [h("summary", { text: "What the documents say (" + ps.length + ")" })]);
+          var det = h("details", { class: "card docs" }, [h("summary", { text: "Read the original wording on lionsclubs.org" })]);
           det.appendChild(passageCards(ps, true));
           msg.appendChild(det);
         } else {
-          msg.appendChild(h("div", { class: "lead", text: "Here is what the documents say:" }));
+          msg.appendChild(h("div", { class: "lead", text: "I found this on lionsclubs.org:" }));
           msg.appendChild(passageCards(ps));
         }
       }
