@@ -71,7 +71,7 @@ details.box[open]>summary::after{content:"\2212"}
 .qs button::before{content:"+ ";font-weight:700;color:var(--c)}
 .item{border:1.5px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:8px;margin:0 0 8px;background:var(--bg)}
 .item .q{font-size:13px;color:var(--mute);margin:0 0 4px}
-.item .row{display:grid;grid-template-columns:1fr 112px;gap:8px;margin-top:6px}
+.item .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .item .row label{font-size:12.5px;font-weight:600;display:block;margin-bottom:2px}
 .item .rm{margin-top:4px;font:inherit;font-size:14px;background:none;border:none;color:var(--t);cursor:pointer;padding:2px 0;text-decoration:underline}
 .sr{position:absolute;left:-9999px}
@@ -208,7 +208,7 @@ footer.credit a{color:#ffcf06}
 
 <section class="card" aria-labelledby="s3">
 <h2 id="s3"><span class="n">3</span>The four boxes</h2>
-<p class="help"><b>Strengths</b> and <b>Opportunities</b> are the good side: what already works and what we can still use. <b>Weaknesses</b> and <b>Threats</b> are what holds us back or could hurt us. A point can come from inside or outside, for example a member resigning, a leadership change, a membership drive, a new college, or a new rule. Tap a question to start an answer, or add your own. Give each point a number from 1 to 5 for how much it matters for your service.</p>
+<p class="help"><b>Strengths</b> and <b>Opportunities</b> are the good side: what already works and what we can still use. <b>Weaknesses</b> and <b>Threats</b> are what holds us back or could hurt us. Any point can be <b>internal</b> (within our own club, zone, region or district, such as a member resigning or a leadership change) or <b>external</b> (outside us, such as a new college or a new rule). Mark each point as you write it. Tap a question to start an answer, or add your own. Give each point a number from 1 to 5 for how much it matters for your service.</p>
 <div class="boxes" id="boxes"></div>
 </section>
 
@@ -329,6 +329,7 @@ var BX={
  T:{t:"Threats",sub:"What could go wrong or hurt our service, members or unity",ex:"Example: Our secretary may resign suddenly and nobody else knows the work."}
 };
 function inout(b,u){return BX[b].sub}
+function XL(x){return x==="i"?"Internal":x==="e"?"External":""}
 function I(q,t,e,s){return{q:q,t:t,e:e,s:String(s)}}
 var EX={
 club:{info:{name:"EXAMPLE: Lions Club of Sample Town",year:"2026-27",by:"President, Secretary, Treasurer and 3 members",date:"2026-12-08",goals:"Add 8 new members\nRun 4 service projects\nBring meeting attendance above 60%"},
@@ -360,6 +361,8 @@ district:{info:{name:"EXAMPLE: District 999X",year:"2026-27",by:"District Govern
  T:[I("Is membership ageing and are people dropping out?","Average age of members keeps rising","",4),I("Do leaders change every year with little hand-over?","Each new team starts almost from zero","",4)]},
  acts:[{w:"Open Leo clubs in 3 of the 6 interested colleges",o:"District Leo Chair",d:"2027-03-31",h:"3 Leo clubs chartered"},{w:"Use CSR offers to widen the health camp to 2 more regions",o:"District Service Chair",d:"2027-02-28",h:"Camps held in 2 new regions"},{w:"Create a hand-over file for each office bearer",o:"Immediate Past Governor",d:"2027-05-31",h:"All cabinet roles have a file"}]}
 };
+(function(){var INT=["Treasurer","Two doctors","9 members left","Five people","New members are not","If the Secretary","Net loss","Reports from three","Two clubs are close","One club has no president","Zone 3 has the best","Zone 4 has had","Only 9 of 22","Two zone chairs","One zone is close","Membership fell","5 clubs closed","Women are about","Cabinet runs","Each new team","Average age","Our annual district","Our monthly eye","Two clubs have more","Joint blood","Strong clubs can send","Zone 3's visit","Two zones ran"];
+ Object.keys(EX).forEach(function(k){["S","W","O","T"].forEach(function(b){EX[k].items[b].forEach(function(it){it.x=INT.some(function(s){return it.t.indexOf(s)===0})?"i":"e"})})})})();
 var KEY="lionsSwotPlanner1",ORDER=["S","W","O","T"];
 var st={level:"club",d:{}};
 function blank(){return {info:{},nums:{},items:{S:[],W:[],O:[],T:[]},acts:[{},{},{}]}}
@@ -393,7 +396,8 @@ function renderBoxes(){
   its.forEach(function(it,i){
    h+='<div class="item"><p class="q">'+(it.q?esc(it.q):"Our own point")+'</p>'
    +'<label class="sr" for="t-'+b+i+'">What is it?</label><textarea id="t-'+b+i+'" rows="2" placeholder="Write the point here" data-b="'+b+'" data-i="'+i+'" data-p="t">'+esc(it.t)+'</textarea>'
-   +'<div class="row"><div><label for="e-'+b+i+'">Proof or number (optional)</label><input type="text" id="e-'+b+i+'" data-b="'+b+'" data-i="'+i+'" data-p="e" value="'+esc(it.e)+'"></div>'
+   +'<div style="margin-top:6px"><label for="e-'+b+i+'" style="font-size:12.5px;font-weight:600;display:block;margin-bottom:2px">Proof or number (optional)</label><input type="text" id="e-'+b+i+'" data-b="'+b+'" data-i="'+i+'" data-p="e" value="'+esc(it.e)+'"></div>'
+   +'<div class="row r2"><div><label for="x-'+b+i+'">Internal or external?</label><select id="x-'+b+i+'" data-b="'+b+'" data-i="'+i+'" data-p="x"><option value="">Choose</option><option value="i"'+(it.x==="i"?" selected":"")+'>Internal</option><option value="e"'+(it.x==="e"?" selected":"")+'>External</option></select></div>'
    +'<div><label for="s-'+b+i+'">Matters</label><select id="s-'+b+i+'" data-b="'+b+'" data-i="'+i+'" data-p="s">'
    +[["1","1 Small"],["2","2 Some"],["3","3 Medium"],["4","4 Big"],["5","5 Very big"]].map(function(o){return '<option value="'+o[0]+'"'+(String(it.s||"3")===o[0]?" selected":"")+'>'+o[1]+'</option>'}).join("")
    +'</select></div></div><button type="button" class="rm noprint" data-act="rm" data-b="'+b+'" data-i="'+i+'">Remove</button></div>'});
@@ -479,7 +483,7 @@ function buildPdf(J,D){
    else{var its=D.items[b].slice(0,3);if(!its.length)txt("Nothing written yet.",x+3,cy,9,"normal",MUTE);
     its.forEach(function(p,k){var ls=lines(p.t,bw-12,9,2);var need=ls.length*3.9+4.4;if(cy+need>lim)return;
      txt((k+1)+".",x+3,cy,9,"bold",c);ls.forEach(function(l,j){txt(l,x+8,cy+j*3.9,9)});cy+=ls.length*3.9;
-     txt(clip("Matters "+(p.s||3)+"/5"+(p.e?"  |  "+p.e:""),bw-12,7,"normal"),x+8,cy+.2,7,"normal",MUTE);cy+=5.4})}
+     txt(clip((XL(p.x)?XL(p.x)+"  |  ":"")+"Matters "+(p.s||3)+"/5"+(p.e?"  |  "+p.e:""),bw-12,7,"normal"),x+8,cy+.2,7,"normal",MUTE);cy+=5.4})}
   });
   y+=2*bh+12;
  }
@@ -513,7 +517,7 @@ function buildPdf(J,D){
   ORD.forEach(function(b){var r=D.items[b].slice(3);if(!r.length)return;ensure(14);
    fc(COL[b]);doc.roundedRect(M,y-3.6,CW,6,1,1,"F");txt(NAME[b],M+3,y+.6,9,"bold",WHITE);y+=7;
    r.forEach(function(p,k){var ls=wrap(p.t,CW-12,9);ensure(ls.length*4+7);txt((k+4)+".",M+2,y,9,"bold",COL[b]);ls.forEach(function(l,j){txt(l,M+8,y+j*4,9)});y+=ls.length*4;
-    txt(clip("Matters "+(p.s||3)+"/5"+(p.e?"  |  "+p.e:""),CW-12,7.5),M+8,y,7.5,"normal",MUTE);y+=5});y+=2});
+    txt(clip((XL(p.x)?XL(p.x)+"  |  ":"")+"Matters "+(p.s||3)+"/5"+(p.e?"  |  "+p.e:""),CW-12,7.5),M+8,y,7.5,"normal",MUTE);y+=5});y+=2});
  }
  function para(label,text){var ls=text?wrap(text,CW,9.5):[];ensure(ls.length*4.6+6);txt(label,M,y,9.5,"bold",NAVY);y+=4.8;ls.forEach(function(l){txt(l,M,y,9.5);y+=4.6});y+=2}
  function bul(arr,col){arr.forEach(function(a){var ls=wrap(a,CW-8,9.5);ensure(ls.length*4.6+2);txt("-",M+2,y,9.5,"bold",col||NAVY);ls.forEach(function(l,j){txt(l,M+6,y+j*4.6,9.5)});y+=ls.length*4.6+1})}
@@ -546,7 +550,7 @@ function reportHtml(D){
  h+='<div class="rps"><h4>About this plan</h4><div class="rg">'+[["Name",i.name],["Lions year",i.year],["Prepared by",i.me],["Role",i.role],["Filled in by (team)",i.by],["Date",fmtD(i.date)]].map(function(p){return '<div><small>'+p[0]+'</small>'+(esc(p[1])||"-")+'</div>'}).join("")+'</div>'+(i.goals?'<div style="margin-top:8px"><span class="rgl">Goals this year</span>'+esc(i.goals).replace(/\n/g,"<br>")+'</div>':'')+'</div>';
  var ns=D.nums.filter(function(n){return n[1]!==""});
  if(ns.length||D.chg.length)h+='<div class="rps"><h4>Our numbers</h4><div class="rn">'+ns.map(function(n){return '<div><b>'+esc(n[1])+'</b><small>'+esc(n[0])+'</small></div>'}).join("")+'</div>'+D.chg.map(function(c){return '<p style="margin:6px 0 0;font-weight:700;color:'+(c.neg?"#b3261e":"#003c73")+'">'+esc(c.t)+'</p>'}).join("")+'</div>';
- h+='<div class="rps"><h4>The four boxes</h4><div class="rq">'+ORDER.map(function(b){var r=D.items[b];return '<div style="--c:'+C[b][0]+';--t:'+C[b][1]+'"><h5>'+NM[b]+'</h5>'+(r.length?'<ol>'+r.slice(0,3).map(function(p){return '<li>'+esc(p.t)+'<br><small>Matters '+(p.s||3)+'/5'+(p.e?' | '+esc(p.e):'')+'</small></li>'}).join("")+'</ol>'+(r.length>3?'<small style="padding:0 8px 6px;display:block">+'+(r.length-3)+' more points in the PDF</small>':''):'<p style="margin:6px 8px;color:#5d5870">Nothing written yet.</p>')+'</div>'}).join("")+'</div></div>';
+ h+='<div class="rps"><h4>The four boxes</h4><div class="rq">'+ORDER.map(function(b){var r=D.items[b];return '<div style="--c:'+C[b][0]+';--t:'+C[b][1]+'"><h5>'+NM[b]+'</h5>'+(r.length?'<ol>'+r.slice(0,3).map(function(p){return '<li>'+esc(p.t)+'<br><small>'+(XL(p.x)?XL(p.x)+' | ':'')+'Matters '+(p.s||3)+'/5'+(p.e?' | '+esc(p.e):'')+'</small></li>'}).join("")+'</ol>'+(r.length>3?'<small style="padding:0 8px 6px;display:block">+'+(r.length-3)+' more points in the PDF</small>':''):'<p style="margin:6px 8px;color:#5d5870">Nothing written yet.</p>')+'</div>'}).join("")+'</div></div>';
  var ac=D.acts.filter(function(a){return a.w&&a.w.trim()});
  h+='<div class="rps"><h4>Action plan</h4>'+(ac.length?'<table class="ra"><tr><th>#</th><th>What</th><th>Who</th><th>By</th><th>Done when</th></tr>'+ac.map(function(a,k){return '<tr><td>'+(k+1)+'</td><td>'+esc(a.w)+'</td><td>'+esc(a.o)+'</td><td>'+esc(fmtD(a.d))+'</td><td>'+esc(a.h)+'</td></tr>'}).join("")+'</table>':'<p style="margin:0;color:#5d5870">No actions written yet.</p>')+'</div><div class="rf">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></div></div>';
  return h;
@@ -582,7 +586,7 @@ function derived(){
  $("chg").innerHTML=ch;
  ORDER.forEach(function(b){var e=$("cnt-"+b);if(e){var n=c.items[b].filter(function(x){return x.t&&x.t.trim()}).length;e.textContent=n}});
  $("exbar").style.display=c.ex?"":"none";
- $("picks").innerHTML=ORDER.map(function(b){var r=ranked(b).slice(0,3);return '<div class="pk '+b+'"><h3>Top '+BX[b].t.toLowerCase()+'</h3>'+(r.length?'<ol>'+r.map(function(x){return '<li>'+esc(short(x.t))+' <span class="sc">(matters '+(x.s||3)+' of 5)</span></li>'}).join("")+'</ol>':'<p class="empty" style="margin:0">Add points in Step 3.</p>')+'</div>'}).join("");
+ $("picks").innerHTML=ORDER.map(function(b){var r=ranked(b).slice(0,3);return '<div class="pk '+b+'"><h3>Top '+BX[b].t.toLowerCase()+'</h3>'+(r.length?'<ol>'+r.map(function(x){return '<li>'+esc(short(x.t))+' <span class="sc">('+(XL(x.x)?XL(x.x).toLowerCase()+', ':'')+'matters '+(x.s||3)+' of 5)</span></li>'}).join("")+'</ol>':'<p class="empty" style="margin:0">Add points in Step 3.</p>')+'</div>'}).join("");
  var S=ranked("S"),W=ranked("W"),O=ranked("O"),T=ranked("T"),ideas=[];
  if(S[0]&&O[0])ideas.push(["Serve more with what we do well","We do well: “"+short(S[0].t)+"”. Use it to take up the chance: “"+short(O[0].t)+"”."]);
  if(W[0]&&O[0])ideas.push(["Fix what holds us back","What holds us back: “"+short(W[0].t)+"”. Use the chance “"+short(O[0].t)+"” to fix it."]);
@@ -601,7 +605,7 @@ function summary(){
  if(i.goals)o.push("","GOALS THIS YEAR","  "+i.goals.trim().replace(/\n/g,"\n  "));
  var ns=L().nums.filter(function(n){return c.nums[n[0]]!==undefined&&c.nums[n[0]]!==""});
  if(ns.length){o.push("","OUR NUMBERS");ns.forEach(function(n){o.push("  "+n[1]+": "+c.nums[n[0]])})}
- ORDER.forEach(function(b){var r=ranked(b);o.push("","TOP "+BX[b].t.toUpperCase());if(!r.length)o.push("  (none written)");r.slice(0,3).forEach(function(x,k){o.push("  "+(k+1)+". "+short(x.t)+" [matters "+(x.s||3)+"/5]"+(x.e?" - "+x.e:""))})});
+ ORDER.forEach(function(b){var r=ranked(b);o.push("","TOP "+BX[b].t.toUpperCase());if(!r.length)o.push("  (none written)");r.slice(0,3).forEach(function(x,k){o.push("  "+(k+1)+". "+short(x.t)+" ["+(XL(x.x)?XL(x.x).toLowerCase()+", ":"")+"matters "+(x.s||3)+"/5]"+(x.e?" - "+x.e:""))})});
  var ac=c.acts.filter(function(a){return a.w&&a.w.trim()});
  o.push("","ACTION PLAN");if(!ac.length)o.push("  (none written)");
  ac.forEach(function(a,k){o.push("  "+(k+1)+". "+a.w.trim().replace(/\n/g," ")+(a.o?" | By: "+a.o:"")+(a.d?" | Finish: "+a.d:"")+(a.h?" | Done when: "+a.h:""))});
@@ -622,8 +626,8 @@ document.addEventListener("click",function(e){
  if(lb){st.level=lb.dataset.level;save();renderAll();window.scrollTo({top:0});return}
  var b=e.target.closest("button");if(!b)return;
  var c=cur(),a=b.dataset.act;
- if(a==="addq"){var q=L().Q[b.dataset.b][+b.dataset.q];c.items[b.dataset.b].push({q:q,t:"",e:"",s:"3"});save();renderBoxes();derived();var n=c.items[b.dataset.b].length-1;var el=$("t-"+b.dataset.b+n);if(el)el.focus()}
- else if(a==="add"){c.items[b.dataset.b].push({q:"",t:"",e:"",s:"3"});save();renderBoxes();derived();var n2=c.items[b.dataset.b].length-1;var el2=$("t-"+b.dataset.b+n2);if(el2)el2.focus()}
+ if(a==="addq"){var q=L().Q[b.dataset.b][+b.dataset.q];c.items[b.dataset.b].push({q:q,t:"",e:"",s:"3",x:""});save();renderBoxes();derived();var n=c.items[b.dataset.b].length-1;var el=$("t-"+b.dataset.b+n);if(el)el.focus()}
+ else if(a==="add"){c.items[b.dataset.b].push({q:"",t:"",e:"",s:"3",x:""});save();renderBoxes();derived();var n2=c.items[b.dataset.b].length-1;var el2=$("t-"+b.dataset.b+n2);if(el2)el2.focus()}
  else if(a==="rm"){c.items[b.dataset.b].splice(+b.dataset.i,1);save();renderBoxes();derived()}
  else if(a==="idea"){var slot=c.acts.find(function(x){return !(x.w&&x.w.trim())});if(!slot){slot={};c.acts.push(slot)}slot.w=b.dataset.t;save();renderActs();derived();b.textContent="Added to actions"}
  else if(b.id==="addAct"){c.acts.push({});save();renderActs()}
