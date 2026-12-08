@@ -93,6 +93,15 @@ details.box[open]>summary::after{content:"\2212"}
 footer.credit{margin:16px 0 0;background:#003c73;color:#cfe0f5;border-top:3px solid #ffcf06;padding:14px 12px;text-align:center;font-size:13px;user-select:none;-webkit-user-select:none}
 footer.credit strong{color:#ffcf06}
 footer.credit a{color:#ffcf06}
+.why{background:var(--card);border:1px solid var(--line);border-left:5px solid #ffcf06;border-radius:10px;padding:12px;margin:0 0 10px;box-shadow:0 1px 2px rgba(0,30,80,.06)}
+.why h2{font-size:17px;margin:0 0 6px;color:var(--blue)}
+.why p{margin:6px 0;font-size:14.5px}
+.why .four{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}
+.why .four div{border-radius:8px;padding:6px 8px;font-size:13.5px;line-height:1.3;border-left:4px solid var(--c);background:var(--ct)}
+.why .four b{display:block;color:var(--c)}
+.why .S{--c:var(--s);--ct:var(--s-t)}.why .W{--c:var(--w);--ct:var(--w-t)}.why .O{--c:var(--o);--ct:var(--o-t)}.why .T{--c:var(--t);--ct:var(--t-t)}
+.why ul{margin:4px 0 4px;padding-left:20px;font-size:14.5px}.why li{margin:3px 0}
+@media print{.why{display:none}}
 .prt{display:none}
 .ov{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:none;overflow:auto;padding:10px}.ov.on{display:block}
 .ovbox{max-width:780px;margin:0 auto;background:var(--card);border-radius:12px;overflow:hidden}
@@ -155,6 +164,20 @@ footer.credit a{color:#ffcf06}
 <main><div class="wrap">
 <div class="how noprint" id="exbar" style="display:none;background:var(--t-t);border-left-color:var(--t)" role="status"><b>This is example data.</b> The names and numbers are made up. <button type="button" class="btn sm" id="exclear" style="margin-left:8px">Clear example and start my own</button></div>
 
+<section class="why noprint" aria-labelledby="whyh">
+<h2 id="whyh">What is a SWOT, and why does a Lions club need one?</h2>
+<p>A SWOT is a simple way for a group to look honestly at itself <b>before</b> deciding what to do. You write down four things:</p>
+<div class="four"><div class="S"><b>Strengths</b>what we do well</div><div class="W"><b>Weaknesses</b>where we are weak</div><div class="O"><b>Opportunities</b>good chances outside</div><div class="T"><b>Threats</b>outside risks</div></div>
+<p><b>Why it matters for Lions:</b></p>
+<ul>
+<li>Every Lions year brings a new team. A SWOT shows the new team where the club, zone, region or district really stands, so it does not start from zero.</li>
+<li>It replaces opinions with facts: members, projects, service done, and money raised for service.</li>
+<li>It helps you grow members, start new clubs and serve more people, by choosing a few clear actions instead of many scattered ones.</li>
+<li>It gets quiet members to speak, so the plan belongs to the whole team and not only to the officers.</li>
+<li>It gives your zone, region and district a common, simple way to compare notes and support weaker clubs.</li>
+</ul>
+<p>It takes one meeting of 60 to 90 minutes. This planner walks you through it step by step and gives you a report to save.</p>
+</section>
 <section class="how noprint"><details open><summary>Before you start: who should meet, and how</summary><div id="howbody"></div><p class="hw"><b>Then:</b> work down Steps 1 to 6. Your answers save by themselves on this device. At the end, copy the summary or press View and save report.</p></details>
 <div class="row2" style="margin-top:8px"><button type="button" class="btn alt sm" id="example">See it with example data</button><button type="button" class="btn alt sm" id="blank">Save blank form (PDF)</button><span class="msg" id="pmsg" role="status"></span></div>
 </section>
