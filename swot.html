@@ -81,6 +81,9 @@ details.box[open]>summary::after{content:"\2212"}
 .btn.alt{background:var(--card);color:var(--blue);box-shadow:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.alt{color:var(--blue)}}
 .btn.sm{padding:6px 12px;font-size:15px}
+.sendbtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;width:100%;min-height:56px;padding:8px 12px;text-align:center;line-height:1.25}
+.sendbtn span{font-size:16px;font-weight:700}.sendbtn small{font-size:12.5px;font-weight:400;opacity:.95}
+#fb .row2{flex-direction:column;align-items:stretch}#fb .msg{text-align:center}
 .empty{color:var(--mute);font-style:italic;margin:0 0 10px}
 .picks{display:grid;grid-template-columns:1fr;gap:8px}
 @media (min-width:760px){.picks{grid-template-columns:1fr 1fr}}
@@ -233,6 +236,7 @@ footer.credit a{color:#ffcf06}
 <section class="card" aria-labelledby="s6">
 <h2 id="s6"><span class="n">6</span>Share and review</h2>
 <p class="help noprint">Copy this summary into a message or email and share it with everyone who needs to know. Review the plan every 3 months: what is done, what changed, what to drop.</p>
+<div class="noprint" style="margin:0 0 12px"><label class="f" for="i-comm">Additional comments <small>(by the person who prepared this: anything the team should know that is not covered above)</small></label><textarea id="i-comm" data-k="info.comments" rows="4"></textarea></div>
 <textarea class="sumbox noprint" id="sum" readonly aria-label="Plan summary"></textarea>
 <div class="row2 noprint">
 <button type="button" class="btn" id="copy">Copy summary</button>
@@ -256,7 +260,7 @@ footer.credit a{color:#ffcf06}
 <div style="margin-top:10px"><label class="f" for="fb-conf">What was confusing or hard?</label><textarea id="fb-conf" rows="3"></textarea></div>
 <div style="margin-top:10px"><label class="f" for="fb-miss">What is missing, or what would you change?</label><textarea id="fb-miss" rows="3"></textarea></div>
 <textarea class="sumbox" id="fbout" readonly aria-label="Your feedback message" style="margin-top:10px;min-height:150px"></textarea>
-<div class="row2"><button type="button" class="btn" id="fbcopy">Send to the author</button><span class="msg" id="fbmsg" role="status"></span></div>
+<div class="row2"><button type="button" class="btn sendbtn" id="fbcopy"><span>Send to the author</span><small>Contact Ln. Mukesh Kumar Pandey (District 317F)</small></button><span class="msg" id="fbmsg" role="status"></span></div>
 </section>
 </div></main>
 <div class="ov noprint" id="ov" role="dialog" aria-label="Report preview"><div class="ovbox"><div class="ovbar"><span class="msg" id="rmsg" role="status" style="margin-right:auto"></span><button type="button" class="btn sm" id="rsave">Save as PDF</button><button type="button" class="btn alt sm" id="rclose">Close</button></div><div id="rbody"></div></div></div>
@@ -265,7 +269,7 @@ footer.credit a{color:#ffcf06}
 <script>
 /* Test lock. Set by the build: mode "date" (ends on a date) or "pin" (needs an access code). Soft lock, kept in the browser. */
 (function(){
-var LOCK={"mode": "date", "end": "2027-02-08"};
+var LOCK={"mode": "date", "end": "2026-12-13"};
 var el=document.getElementById("lock");
 function show(){el.classList.add("on");document.body.style.overflow="hidden"}
 function hide(){el.classList.remove("on");document.body.style.overflow=""}
@@ -508,6 +512,12 @@ function buildPdf(J,D){
    y+=rh});
   y+=5;
  }
+ function comments(){
+  ensure(30);title("Additional comments");
+  if(D.blank||!(D.info.comments&&D.info.comments.trim())){for(var k=0;k<4;k++){y+=8;dc(LINE);doc.setLineWidth(.3);doc.line(M,y,M+CW,y)}y+=8;return}
+  var cl=[];String(D.info.comments).split(/\n/).forEach(function(g){wrap(g,CW,9.5).forEach(function(l){cl.push(l)})});
+  cl.forEach(function(l){ensure(6);txt(l,M,y,9.5);y+=4.8});y+=5;
+ }
  function review(){
   ensure(36);title("Review");
   wrap("Review this plan every 3 months: what is done, what has changed, and what to drop. Share the top points with the next level (club to zone, zone to region, region to district).",CW,9.5).forEach(function(l){txt(l,M,y,9.5);y+=4.6});
@@ -536,7 +546,7 @@ function buildPdf(J,D){
   ORD.forEach(function(b){ensure(20);fc(COL[b]);doc.roundedRect(M,y-3.6,CW,6,1,1,"F");txt(NAME[b],M+3,y+.6,9,"bold",WHITE);y+=7;
    D.Q[b].forEach(function(q){var ls=wrap(q,CW-8,9);ensure(ls.length*4+3);txt("-",M+2,y,9,"bold",COL[b]);ls.forEach(function(l,j){txt(l,M+6,y+j*4,9)});y+=ls.length*4+1.4});y+=3});
  }
- bigHeader();info();nums();quads();actions();review();more();if(D.blank)questions();
+ bigHeader();info();nums();quads();actions();comments();review();more();if(D.blank)questions();
  var N=doc.getNumberOfPages(),i;
  for(i=1;i<=N;i++){doc.setPage(i);
   txt("Preview version for review. Not an official Lions Clubs International product.",W/2,H-17.2,7,"normal",MUTE,{align:"center"});
@@ -554,7 +564,7 @@ function reportHtml(D){
  if(ns.length||D.chg.length)h+='<div class="rps"><h4>Our numbers</h4><div class="rn">'+ns.map(function(n){return '<div><b>'+esc(n[1])+'</b><small>'+esc(n[0])+'</small></div>'}).join("")+'</div>'+D.chg.map(function(c){return '<p style="margin:6px 0 0;font-weight:700;color:'+(c.neg?"#b3261e":"#003c73")+'">'+esc(c.t)+'</p>'}).join("")+'</div>';
  h+='<div class="rps"><h4>The four boxes</h4><p style="margin:0 0 6px;font-size:12px;color:#5d5870">Internal = comes from within us. External = comes from outside us.</p><div class="rq">'+ORDER.map(function(b){var r=D.items[b];return '<div style="--c:'+C[b][0]+';--t:'+C[b][1]+'"><h5>'+NM[b]+'</h5>'+(r.length?'<ol>'+r.slice(0,3).map(function(p){return '<li>'+esc(p.t)+'<br><small>'+(XL(p.x)?XL(p.x)+' | ':'')+'Matters '+(p.s||3)+'/5'+(p.e?' | '+esc(p.e):'')+'</small></li>'}).join("")+'</ol>'+(r.length>3?'<small style="padding:0 8px 6px;display:block">+'+(r.length-3)+' more points in the PDF</small>':''):'<p style="margin:6px 8px;color:#5d5870">Nothing written yet.</p>')+'</div>'}).join("")+'</div></div>';
  var ac=D.acts.filter(function(a){return a.w&&a.w.trim()});
- h+='<div class="rps"><h4>Action plan</h4>'+(ac.length?'<table class="ra"><tr><th>#</th><th>What</th><th>Who</th><th>By</th><th>Done when</th></tr>'+ac.map(function(a,k){return '<tr><td>'+(k+1)+'</td><td>'+esc(a.w)+'</td><td>'+esc(a.o)+'</td><td>'+esc(fmtD(a.d))+'</td><td>'+esc(a.h)+'</td></tr>'}).join("")+'</table>':'<p style="margin:0;color:#5d5870">No actions written yet.</p>')+'</div><div class="rf">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></div></div>';
+ h+='<div class="rps"><h4>Action plan</h4>'+(ac.length?'<table class="ra"><tr><th>#</th><th>What</th><th>Who</th><th>By</th><th>Done when</th></tr>'+ac.map(function(a,k){return '<tr><td>'+(k+1)+'</td><td>'+esc(a.w)+'</td><td>'+esc(a.o)+'</td><td>'+esc(fmtD(a.d))+'</td><td>'+esc(a.h)+'</td></tr>'}).join("")+'</table>':'<p style="margin:0;color:#5d5870">No actions written yet.</p>')+'</div>'+(i.comments&&i.comments.trim()?'<div class="rps"><h4>Additional comments</h4><p style="margin:0">'+esc(i.comments).replace(/\n/g,"<br>")+'</p></div>':'')+'<div class="rf">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></div></div>';
  return h;
 }
 function fbUpdate(){var o=$("fbout");if(!o)return;function v(i){return ($(i).value||"").trim()}
@@ -611,6 +621,7 @@ function summary(){
  var ac=c.acts.filter(function(a){return a.w&&a.w.trim()});
  o.push("","ACTION PLAN");if(!ac.length)o.push("  (none written)");
  ac.forEach(function(a,k){o.push("  "+(k+1)+". "+a.w.trim().replace(/\n/g," ")+(a.o?" | By: "+a.o:"")+(a.d?" | Finish: "+a.d:"")+(a.h?" | Done when: "+a.h:""))});
+ if(i.comments&&i.comments.trim())o.push("","ADDITIONAL COMMENTS","  "+i.comments.trim().replace(/\n/g,"\n  "));
  o.push("","Created by Ln. Mukesh Kumar Pandey (District 317F)");
  return o.join("\n");
 }
