@@ -190,3 +190,4 @@ body{max-width:760px;margin:0 auto;background:var(--bg);box-shadow:0 0 40px rgba
 footer.credit{flex:none;background:#003c73;color:#cfe0f5;border-top:3px solid #ffcf06;text-align:center;font-size:13px;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);user-select:none;-webkit-user-select:none}
 footer.credit strong{color:#ffcf06}
 .embed footer.credit{display:none}
+.top>.by{margin:0;color:#cfe0f5;font-weight:400;font-size:13px;line-height:1.2;text-align:left;margin-left:4px}.top>.by strong{color:#ffcf06;font-weight:700}
