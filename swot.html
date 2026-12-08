@@ -79,6 +79,7 @@ details.box[open]>summary::after{content:"\2212"}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#0c1424}}
 .btn.alt{background:var(--card);color:var(--blue);box-shadow:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn.alt{color:var(--blue)}}
 .btn.sm{padding:6px 12px;font-size:15px}
 .empty{color:var(--mute);font-style:italic;margin:0 0 10px}
 .picks{display:grid;grid-template-columns:1fr;gap:8px}
@@ -90,7 +91,7 @@ details.box[open]>summary::after{content:"\2212"}
 .ideas li{display:flex;flex-direction:column;gap:6px;border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
 .ideas .tag{font-size:13px;font-weight:700;color:var(--mute);display:block}
 .act{border:1.5px solid var(--line);border-radius:10px;padding:8px;margin:0 0 8px;background:var(--bg)}
-.sumbox{width:100%;min-height:170px;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace}
+.sumbox{width:100%;min-height:170px;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace}
 .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
 .msg{color:var(--s);font-weight:600}
 footer.credit{margin:16px 0 0;background:#003c73;color:#cfe0f5;border-top:3px solid #ffcf06;padding:14px 12px;text-align:center;font-size:13px;user-select:none;-webkit-user-select:none}
@@ -170,7 +171,8 @@ footer.credit a{color:#ffcf06}
 <section class="why noprint" aria-labelledby="whyh">
 <h2 id="whyh">What is a SWOT, and why does Lions need one?</h2>
 <p>A SWOT is a simple way for a group to look honestly at itself <b>before</b> deciding what to do. You write down four things:</p>
-<div class="four"><div class="S"><b>Strengths</b>What is working well</div><div class="W"><b>Weaknesses</b>What is holding us back</div><div class="O"><b>Opportunities</b>Chances we can use</div><div class="T"><b>Threats</b>What could go wrong or hurt us</div></div>
+<div class="four"><div class="S"><b>Strengths</b>What is working well</div><div class="W"><b>Weaknesses</b>What is holding us back</div><div class="O"><b>Opportunities</b>Chances we can use to serve, grow or lead better</div><div class="T"><b>Threats</b>What could go wrong or hurt our service, members or unity</div></div>
+<p><b>Internal or external?</b> Any point, in any of the four boxes, can be one or the other. <b>Internal</b> means it comes from within us: our own members, leaders, habits, money and the way we work (for example a sudden resignation, or a new president who wants to grow membership). <b>External</b> means it comes from outside us: the community, schools and colleges, government and rules, other clubs and groups. Mark each point so the team sees where it comes from.</p>
 <p><b>Why it matters for Lions:</b></p>
 <ul>
 <li>Every Lions year brings a new team. A SWOT shows the new team where the club, zone, region or district really stands, so it does not start from zero.</li>
@@ -181,7 +183,7 @@ footer.credit a{color:#ffcf06}
 </ul>
 <p>It takes one meeting of 60 to 90 minutes. This planner walks you through it step by step and gives you a report to save.</p>
 </section>
-<section class="how noprint"><details open><summary>Before you start: who should meet, and how</summary><div id="howbody"></div><p class="hw"><b>Then:</b> work down Steps 1 to 6. Your answers save by themselves on this device. At the end, copy the summary or press View and save report.</p><p class="hw"><b>Keep everyone informed:</b> tell all the people who matter, from club members to the zone, region and district, before the meeting that it is happening and why. Afterwards, share the finished plan with the same people, so everyone knows what was decided and who will do what. <b>Keep all the relevant stakeholders of your clubs, zone, region and district informed:</b> share the summary or the report with them, so everyone knows the plan and their part in it.</p></details>
+<section class="how noprint"><details open><summary>Before you start: who should meet, and how</summary><div id="howbody"></div><p class="hw"><b>Then:</b> work down Steps 1 to 6. Your answers save by themselves on this device. At the end, copy the summary or press View and save report.</p><p class="hw"><b>Keep everyone informed:</b> tell all the people who matter, from club members to the zone, region and district, before the meeting that it is happening and why. Afterwards, share the finished plan with the same people, so everyone knows what was decided and who will do what.</p></details>
 <div class="row2" style="margin-top:8px"><button type="button" class="btn alt sm" id="example">See it with example data</button><button type="button" class="btn alt sm" id="blank">Save blank form (PDF)</button><span class="msg" id="pmsg" role="status"></span></div>
 </section>
 
@@ -230,7 +232,7 @@ footer.credit a{color:#ffcf06}
 
 <section class="card" aria-labelledby="s6">
 <h2 id="s6"><span class="n">6</span>Share and review</h2>
-<p class="help noprint">Copy this summary into a message or email, or send it up to your zone, region or district. Review the plan every 3 months: what is done, what changed, what to drop.</p>
+<p class="help noprint">Copy this summary into a message or email and share it with everyone who needs to know. Review the plan every 3 months: what is done, what changed, what to drop.</p>
 <textarea class="sumbox noprint" id="sum" readonly aria-label="Plan summary"></textarea>
 <div class="row2 noprint">
 <button type="button" class="btn" id="copy">Copy summary</button>
@@ -406,7 +408,7 @@ function renderBoxes(){
 }
 document.addEventListener("toggle",function(e){var t=e.target;if(t.classList&&t.classList.contains("box")&&openB)openB[t.dataset.b]=t.open},true);
 window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
-var COMMON={roles:"A leader (keeps to time and makes sure quiet people speak), a writer (types the points), and a numbers person (brings the figures for Step 2).",bring:"Last year's reports, the member list, the attendance record, the list of projects done, and the money statement.",agenda:["0 to 10 minutes: welcome. Read the goals aloud. Fill Steps 1 and 2 with the real numbers.","10 to 50 minutes: Step 3. About 10 minutes for each of the four boxes. Everyone speaks; the writer types one point per row. For a 60 minute meeting, give each box 7 minutes.","50 to 65 minutes: give each point a score from 1 to 5. Read the top priorities in Step 4 together.","65 to 85 minutes: Step 5. Turn the top points into 3 to 5 actions. Each action gets one name and one date.","85 to 90 minutes: agree the review date. Copy the summary or save the report, and share it with all relevant stakeholders of your clubs, zone, region and district."],rules:"Write facts, not blame. One point per row. If people disagree, give the point a lower score and move on."};
+var COMMON={roles:"A leader (keeps to time and makes sure quiet people speak), a writer (types the points), and a numbers person (brings the figures for Step 2).",bring:"Last year's reports, the member list, the attendance record, the list of projects done, and the money statement.",agenda:["0 to 10 minutes: welcome. Read the goals aloud. Fill Steps 1 and 2 with the real numbers.","10 to 50 minutes: Step 3. About 10 minutes for each of the four boxes. Everyone speaks; the writer types one point per row. For a 60 minute meeting, give each box 7 minutes.","50 to 65 minutes: give each point a score from 1 to 5. Read the top priorities in Step 4 together.","65 to 85 minutes: Step 5. Turn the top points into 3 to 5 actions. Each action gets one name and one date.","85 to 90 minutes: agree the review date. Copy the summary or save the report."],rules:"Write facts, not blame. One point per row. If people disagree, give the point a lower score and move on."};
 var HOW={
 club:{n:"6 to 10 people",who:[["President","leads the meeting and chairs the club Global Action Team"],["Immediate past president","mentors the team and is the club LCIF coordinator"],["First vice president","is the leadership chairperson"],["Secretary","brings the records, reports and district papers"],["Treasurer","brings the money figures"],["Membership, service and marketing chairpersons","know the members, the projects and the club's public image"],["Two or three members who are not on the board","include a newer member and, if you can, a younger or women member or your Leo advisor, so the club hears more than the officers"]]},
 zone:{n:"8 to 15 people",who:[["Zone chairperson","leads the meeting"],["Presidents and secretaries of the clubs in the zone","they know their clubs best"],["District membership, leadership and service coordinators (GMT, GLT, GST)","invite them for the last part, to offer help"]],tip:"You can hold this at your normal zone meeting or District Governor's Advisory Committee meeting."},
@@ -471,7 +473,7 @@ function buildPdf(J,D){
  }
  function quads(){
   if(H-22-y<110)newPage();
-  title("The four boxes");
+  title("The four boxes");txt("Internal = comes from within us (members, leaders, habits, money).  External = comes from outside us (community, colleges, rules, other groups).",M,y-1,7.5,"normal",MUTE);y+=3;
   var bw=(CW-6)/2,bh=Math.min(58,Math.floor((H-22-y-6)/2));
   ORD.forEach(function(b,i){
    var x=M+(i%2)*(bw+6),yy=y+Math.floor(i/2)*(bh+6),c=COL[b];
@@ -526,7 +528,7 @@ function buildPdf(J,D){
   para("Who should sit together: "+D.how.n+". Set aside 60 to 90 minutes.","");
   bul(D.how.who.map(function(w){return w[0]+": "+w[1]}));if(D.how.tip)para("",D.how.tip);
   y+=1;para("Pick three roles before you begin",D.how.roles);para("Bring",D.how.bring);
-  para("Suggested 90 minutes","");bul(D.how.agenda);y+=1;para("Ground rules",D.how.rules);para("Keep everyone informed","Tell the people who matter, from club members to the zone, region and district, before the meeting. Afterwards, share the finished plan with the same people.");y+=3;
+  para("Suggested 90 minutes","");bul(D.how.agenda);y+=1;para("Ground rules",D.how.rules);para("Internal or external?","Internal means it comes from within us: our own members, leaders, habits, money and the way we work. External means it comes from outside us: the community, schools and colleges, government and rules, other clubs and groups. Mark every point, in any box, as one or the other.");para("Keep everyone informed","Tell the people who matter, from club members to the zone, region and district, before the meeting. Afterwards, share the finished plan with the same people.");y+=3;
  }
  function questions(){
   newPage();before();ensure(40);title("Questions to get you started");
@@ -550,7 +552,7 @@ function reportHtml(D){
  h+='<div class="rps"><h4>About this plan</h4><div class="rg">'+[["Name",i.name],["Lions year",i.year],["Prepared by",i.me],["Role",i.role],["Filled in by (team)",i.by],["Date",fmtD(i.date)]].map(function(p){return '<div><small>'+p[0]+'</small>'+(esc(p[1])||"-")+'</div>'}).join("")+'</div>'+(i.goals?'<div style="margin-top:8px"><span class="rgl">Goals this year</span>'+esc(i.goals).replace(/\n/g,"<br>")+'</div>':'')+'</div>';
  var ns=D.nums.filter(function(n){return n[1]!==""});
  if(ns.length||D.chg.length)h+='<div class="rps"><h4>Our numbers</h4><div class="rn">'+ns.map(function(n){return '<div><b>'+esc(n[1])+'</b><small>'+esc(n[0])+'</small></div>'}).join("")+'</div>'+D.chg.map(function(c){return '<p style="margin:6px 0 0;font-weight:700;color:'+(c.neg?"#b3261e":"#003c73")+'">'+esc(c.t)+'</p>'}).join("")+'</div>';
- h+='<div class="rps"><h4>The four boxes</h4><div class="rq">'+ORDER.map(function(b){var r=D.items[b];return '<div style="--c:'+C[b][0]+';--t:'+C[b][1]+'"><h5>'+NM[b]+'</h5>'+(r.length?'<ol>'+r.slice(0,3).map(function(p){return '<li>'+esc(p.t)+'<br><small>'+(XL(p.x)?XL(p.x)+' | ':'')+'Matters '+(p.s||3)+'/5'+(p.e?' | '+esc(p.e):'')+'</small></li>'}).join("")+'</ol>'+(r.length>3?'<small style="padding:0 8px 6px;display:block">+'+(r.length-3)+' more points in the PDF</small>':''):'<p style="margin:6px 8px;color:#5d5870">Nothing written yet.</p>')+'</div>'}).join("")+'</div></div>';
+ h+='<div class="rps"><h4>The four boxes</h4><p style="margin:0 0 6px;font-size:12px;color:#5d5870">Internal = comes from within us. External = comes from outside us.</p><div class="rq">'+ORDER.map(function(b){var r=D.items[b];return '<div style="--c:'+C[b][0]+';--t:'+C[b][1]+'"><h5>'+NM[b]+'</h5>'+(r.length?'<ol>'+r.slice(0,3).map(function(p){return '<li>'+esc(p.t)+'<br><small>'+(XL(p.x)?XL(p.x)+' | ':'')+'Matters '+(p.s||3)+'/5'+(p.e?' | '+esc(p.e):'')+'</small></li>'}).join("")+'</ol>'+(r.length>3?'<small style="padding:0 8px 6px;display:block">+'+(r.length-3)+' more points in the PDF</small>':''):'<p style="margin:6px 8px;color:#5d5870">Nothing written yet.</p>')+'</div>'}).join("")+'</div></div>';
  var ac=D.acts.filter(function(a){return a.w&&a.w.trim()});
  h+='<div class="rps"><h4>Action plan</h4>'+(ac.length?'<table class="ra"><tr><th>#</th><th>What</th><th>Who</th><th>By</th><th>Done when</th></tr>'+ac.map(function(a,k){return '<tr><td>'+(k+1)+'</td><td>'+esc(a.w)+'</td><td>'+esc(a.o)+'</td><td>'+esc(fmtD(a.d))+'</td><td>'+esc(a.h)+'</td></tr>'}).join("")+'</table>':'<p style="margin:0;color:#5d5870">No actions written yet.</p>')+'</div><div class="rf">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></div></div>';
  return h;
