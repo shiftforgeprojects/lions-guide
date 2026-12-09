@@ -521,7 +521,7 @@
           g.appendChild(tile(r.label, r.blurb, function () { roleHub(r); }));
         });
         grid.appendChild(h("div", { class: "grp lvl", text: "Planning tools" }));
-        grid.appendChild(h("div", { class: "tiles" }, [tile("SWOT planner", "Plan for your club, zone, region or district (test version, open until 13 Dec 2026)", function () { ev("swot_tile"); window.open("swot.html", "_blank", "noopener"); })]));
+        grid.appendChild(h("div", { class: "tiles" }, [tile("SWOT planner", "Plan for your club, zone, region or district (test version)", function () { ev("swot_tile"); window.open("swot.html", "_blank", "noopener"); })]));
       });
     } else {
       [["What is Lions?", "Who we are and how we are organised", "What is Lions Clubs International?"],

@@ -90,12 +90,9 @@ details.box[open]>summary::after{content:"\2212"}
 .pk{border-left:6px solid var(--c);background:var(--ct);border-radius:8px;padding:8px 10px}
 .pk.S{--c:var(--s);--ct:var(--s-t)}.pk.W{--c:var(--w);--ct:var(--w-t)}.pk.O{--c:var(--o);--ct:var(--o-t)}.pk.T{--c:var(--t);--ct:var(--t-t)}
 .pk h3{font-size:16px;color:var(--c);margin-bottom:4px}.pk ol{margin:0;padding-left:22px}.pk li{margin:3px 0}.pk .sc{font-size:14px;color:var(--mute)}
-.ideas{list-style:none;padding:0;margin:0;display:grid;gap:8px}
-.ideas li{display:flex;flex-direction:column;gap:6px;border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
-.act .grid2{align-items:end}.gapbar .gl{margin:6px 0 0;padding-left:18px;font-weight:600}.prow{border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;margin-bottom:8px;background:var(--card)}.prow .tag{font-size:13px;font-weight:700;color:var(--mute);display:block}.prow b{display:block;font-weight:700}
-.gapbar{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#fdeceb;color:#8a1f17;font-weight:700}.gapbar.ok{background:#e5f5ec;color:#14663a}.sc.nope{color:#b3261e;font-weight:700}.req{color:#b3261e;font-weight:700}.fix{margin:6px 0 0;color:#b3261e;font-weight:700;font-size:14px}.act.bad{border-color:#b3261e}.ra .gh td{background:#eef3fb;font-weight:600}.ra .na{color:#b3261e;font-style:italic}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .req,:root:not([data-theme="light"]) .fix,:root:not([data-theme="light"]) .sc.nope{color:#ff9c93}}
-.ideas .tag{font-size:13px;font-weight:700;color:var(--mute);display:block}
+.act .grid2{align-items:end}
+.gapbar{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#fdeceb;color:#8a1f17;font-weight:700}.gapbar.ok{background:#e5f5ec;color:#14663a}.req{color:#b3261e;font-weight:700}.fix{margin:6px 0 0;color:#b3261e;font-weight:700;font-size:14px}.act.bad{border-color:#b3261e}.ra .gh td{background:#eef3fb;font-weight:600}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .req,:root:not([data-theme="light"]) .fix{color:#ff9c93}}
 .act{border:1.5px solid var(--line);border-radius:10px;padding:8px;margin:0 0 8px;background:var(--bg)}
 .sumbox{width:100%;min-height:170px;font:16px/1.4 ui-monospace,Menlo,Consolas,monospace}
 .row2{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;align-items:center}
@@ -269,7 +266,7 @@ footer.credit a{color:#ffcf06}
 <div class="ov noprint" id="ov" role="dialog" aria-label="Report preview"><div class="ovbox"><div class="ovbar"><span class="msg" id="rmsg" role="status" style="margin-right:auto"></span><button type="button" class="btn sm" id="rsave">Save as PDF</button><button type="button" class="btn alt sm" id="rclose">Close</button></div><div id="rbody"></div></div></div>
 <footer class="credit">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></footer>
 
-<script src="config.js" onerror="void 0"></script>
+<script src="config.js?v=20261209081934" onerror="void 0"></script>
 <script>
 /* Test lock. Set by the build: mode "date" (ends on a date) or "pin" (needs an access code). Soft lock, kept in the browser. */
 (function(){
@@ -321,7 +318,7 @@ document.addEventListener("click",function(e){var b=e.target.closest&&e.target.c
 })();
 
 </script>
-<script src="swot-pdf.js"></script>
+<script src="swot-pdf.js?v=20261209081934"></script>
 <script>
 (function(){
 var LV={
@@ -374,28 +371,28 @@ club:{info:{name:"EXAMPLE: Lions Club of Sample Town",year:"2026-27",by:"Preside
  W:[I("Are members leaving each year? Why?","9 members left this year, mostly saying meetings felt long","9 of 28",5),I("Do a few people do most of the work?","Five people do almost all project work","",4),I("","New members are not given any role in the first year","",3)],
  O:[I("Which schools, colleges, companies or groups could partner with us?","The new college nearby wants a service group for students","Principal asked us in November",5),I("What needs in our town could we help with (health, education, environment, hunger)?","Government school needs clean drinking water","Visited, 300 children",4),I("Can social media or local news tell our story?","Local paper has offered to cover our eye camp","",3)],
  T:[I("Are members too busy or moving away?","Young working members move to the city for jobs","4 left for this reason in 2 years",4),I("Does the club depend on one or two leaders?","If the Secretary leaves, reports and paperwork stop","",5),I("Are other groups competing for the same volunteers?","A new local trust is recruiting the same volunteers","",2)]},
- acts:[{w:"Start a Leo club at the new college with the Principal's help",o:"Vice President",d:"2027-03-31",h:"Leo club chartered with 20 students",p:"The new college nearby wants a service group for students"},{w:"Keep meetings to 90 minutes with a set agenda, and give every new member a role and a buddy in their first month",o:"Membership Chair",d:"2027-01-31",h:"No meeting runs past 90 minutes; all 6 new members have a role",p:"9 members left this year, mostly saying meetings felt long"},{w:"Train a second person for Secretary work",o:"Secretary",d:"2027-02-28",h:"Second person has filed one report alone",p:"If the Secretary leaves, reports and paperwork stop"},{w:"Book the next eye check-up camp dates and train 2 new camp leaders",o:"Project Chair",d:"2027-01-15",h:"Dates fixed for the year; 2 new leaders have run one station",p:"Our monthly eye check-up camp is well known in the town"}]},
+ acts:[{w:"Start a Leo club at the new college with the Principal's help",o:"Vice President",d:"2027-03-31",h:"Leo club chartered with 20 students",ty:"O",pr:"2"},{w:"Keep meetings to 90 minutes with a set agenda, and give every new member a role and a buddy in their first month",o:"Membership Chair",d:"2027-01-31",h:"No meeting runs past 90 minutes; all 6 new members have a role",ty:"W",pr:"1"},{w:"Train a second person for Secretary work",o:"Secretary",d:"2027-02-28",h:"Second person has filed one report alone",ty:"T",pr:"4"},{w:"Book the next eye check-up camp dates and train 2 new camp leaders",o:"Project Chair",d:"2027-01-15",h:"Dates fixed for the year; 2 new leaders have run one station",ty:"S",pr:"3"}]},
 zone:{info:{name:"EXAMPLE: Zone 3",year:"2026-27",by:"Zone Chair and 4 club presidents",date:"2026-12-08",goals:"Keep all 6 clubs above minimum members\nTwo joint projects\nOne new club"},
  nums:{clubs:"6",strong:"2",ok:"2",weak:"2",mstart:"140",mnow:"128",joint:"1",atten:"4"},
  items:{S:[I("Which clubs are strong and able to help others?","Two clubs have more than 30 active members and strong projects","",5),I("Do clubs do joint projects together?","Joint blood donation camp was a success","220 units collected",4)],
  W:[I("Which clubs are struggling or may close?","Two clubs are close to the minimum members","Both under 15",5),I("Do clubs miss district programmes and deadlines?","Reports from three clubs reach the district late","",3)],
  O:[I("Can strong clubs mentor weak ones?","Strong clubs can send a mentor to each weak club","",5),I("Which areas in our zone have no Lions club?","The industrial area has no Lions club","",4)],
  T:[I("Which clubs may close this year?","One club has no president ready for next year","",5),I("Are members leaving faster than new ones join?","Net loss of 12 members since July","140 to 128",4)]},
- acts:[{w:"Pair each weak club with a strong club mentor",o:"Zone Chair",d:"2027-01-15",h:"Both weak clubs have met their mentor twice",p:"Strong clubs can send a mentor to each weak club"},{w:"Plan a second joint project, led by the two strongest clubs, for World Sight Day",o:"Strong Club President",d:"2027-03-15",h:"Project held with at least 3 clubs",p:"Two clubs have more than 30 active members and strong projects"},{w:"Hold a membership drive in each club that is close to the minimum",o:"Zone Membership Chair",d:"2027-02-15",h:"Both clubs are above the minimum number of members",p:"Two clubs are close to the minimum members"},{w:"Name and train a president-elect for the club that has none",o:"Zone Chair",d:"2027-01-31",h:"The club has a president-elect who has attended one training",p:"One club has no president ready for next year"}]},
+ acts:[{w:"Pair each weak club with a strong club mentor",o:"Zone Chair",d:"2027-01-15",h:"Both weak clubs have met their mentor twice",ty:"O",pr:"3"},{w:"Plan a second joint project, led by the two strongest clubs, for World Sight Day",o:"Strong Club President",d:"2027-03-15",h:"Project held with at least 3 clubs",ty:"S",pr:"4"},{w:"Hold a membership drive in each club that is close to the minimum",o:"Zone Membership Chair",d:"2027-02-15",h:"Both clubs are above the minimum number of members",ty:"W",pr:"1"},{w:"Name and train a president-elect for the club that has none",o:"Zone Chair",d:"2027-01-31",h:"The club has a president-elect who has attended one training",ty:"T",pr:"2"}]},
 region:{info:{name:"EXAMPLE: Region 2",year:"2026-27",by:"Region Chair and 3 zone chairs",date:"2026-12-08",goals:"Every zone has an active chair\nTrain 60 officers\nStart 2 new clubs"},
  nums:{zones:"4",clubs:"22",strong:"7",weak:"6",mstart:"520",mnow:"505",newc:"1",closed:"1",trained:"35"},
  items:{S:[I("Which zones do best, and why?","Zone 3 has the most active clubs because its chair visits every club","",4),I("Are there projects that clubs from many zones join?","Two zones ran a joint blood donation drive last year","180 units collected",3)],
  W:[I("Which zones have no active chair?","Zone 4 has had no active chair since September","",5),I("Does training reach every club?","Only 9 of 22 clubs sent anyone to training","",4)],
  O:[I("Can the best practices of strong zones be shared?","Zone 3's visit method can be copied in other zones","",4),I("Which towns and areas have no Lions?","Two towns in the north have no club","",4)],
  T:[I("Are leaders getting tired or burning out?","Two zone chairs say they may step back","",4),I("Which zones are slipping below the minimum members?","One zone is close to the minimum","",3)]},
- acts:[{w:"Appoint an active Zone 4 chair",o:"Region Chair",d:"2027-01-10",h:"Zone 4 holds its first meeting",p:"Zone 4 has had no active chair since September"},{w:"Thank Zone 3's chair at the next region meeting and ask for a visit day for the other zone chairs",o:"Region Secretary",d:"2027-01-31",h:"Visit day held with all zone chairs invited",p:"Zone 3 has the most active clubs because its chair visits every club"},{w:"Write Zone 3's club-visit method as a one-page guide for every zone chair",o:"Region Training Lead",d:"2027-02-10",h:"Guide sent to all zone chairs",p:"Zone 3's visit method can be copied in other zones"},{w:"Meet the two zone chairs who may step back and agree a lighter role or a replacement",o:"Region Chair",d:"2027-01-20",h:"Both chairs have said what they will do",p:"Two zone chairs say they may step back"},{w:"Hold a region training day for club officers",o:"Region Training Lead",d:"2027-02-20",h:"At least 20 clubs send officers",p:"Only 9 of 22 clubs sent anyone to training"}]},
+ acts:[{w:"Appoint an active Zone 4 chair",o:"Region Chair",d:"2027-01-10",h:"Zone 4 holds its first meeting",ty:"W",pr:"1"},{w:"Thank Zone 3's chair at the next region meeting and ask for a visit day for the other zone chairs",o:"Region Secretary",d:"2027-01-31",h:"Visit day held with all zone chairs invited",ty:"S",pr:"4"},{w:"Write Zone 3's club-visit method as a one-page guide for every zone chair",o:"Region Training Lead",d:"2027-02-10",h:"Guide sent to all zone chairs",ty:"O",pr:"3"},{w:"Meet the two zone chairs who may step back and agree a lighter role or a replacement",o:"Region Chair",d:"2027-01-20",h:"Both chairs have said what they will do",ty:"T",pr:"2"},{w:"Hold a region training day for club officers",o:"Region Training Lead",d:"2027-02-20",h:"At least 20 clubs send officers",ty:"W",pr:"2"}]},
 district:{info:{name:"EXAMPLE: District 999X",year:"2026-27",by:"District Governor and cabinet team",date:"2026-12-08",goals:"Grow membership by 5%\nOpen 5 new clubs\nTrain every club president"},
  nums:{regions:"6",zones:"22",cstart:"120",cnow:"118",newc:"3",closed:"5",mstart:"2800",mnow:"2710",lcif:"12000",trained:"140",proj:"9"},
  items:{S:[I("Which district projects are well known?","Our annual district health camp reaches 5,000 people","Held for 6 years",5),I("Do we train clubs and officers?","Cabinet runs a training day every quarter","",4)],
  W:[I("Is total membership falling?","Membership fell by about 3% this year","2800 to 2710",5),I("Do fewer new clubs open than clubs close?","5 clubs closed and 3 opened","",4),I("Are there few women, youth and Leo members?","Women are about 12% of members","",3)],
  O:[I("Which colleges could host Leo and Campus clubs?","Six colleges have said they would welcome a club","",5),I("Which government, CSR or company partnerships are possible?","Two companies offered CSR support for health camps","",4)],
  T:[I("Is membership ageing and are people dropping out?","Average age of members keeps rising","",4),I("Do leaders change every year with little hand-over?","Each new team starts almost from zero","",5)]},
- acts:[{w:"Open Leo clubs in 3 of the 6 interested colleges",o:"District Leo Chair",d:"2027-03-31",h:"3 Leo clubs chartered",p:"Six colleges have said they would welcome a club"},{w:"Use CSR offers to widen the health camp to 2 more regions",o:"District Service Chair",d:"2027-02-28",h:"Camps held in 2 new regions",p:"Our annual district health camp reaches 5,000 people"},{w:"Create a hand-over file for each office bearer",o:"Immediate Past Governor",d:"2027-05-31",h:"All cabinet roles have a file",p:"Each new team starts almost from zero"},{w:"Ask each zone chair to visit the 5 weakest clubs and agree a member-gain target",o:"District Membership Chair",d:"2027-03-15",h:"Every weak club has a written target",p:"Membership fell by about 3% this year"}]}
+ acts:[{w:"Open Leo clubs in 3 of the 6 interested colleges",o:"District Leo Chair",d:"2027-03-31",h:"3 Leo clubs chartered",ty:"O",pr:"2"},{w:"Use CSR offers to widen the health camp to 2 more regions",o:"District Service Chair",d:"2027-02-28",h:"Camps held in 2 new regions",ty:"S",pr:"3"},{w:"Create a hand-over file for each office bearer",o:"Immediate Past Governor",d:"2027-05-31",h:"All cabinet roles have a file",ty:"T",pr:"4"},{w:"Ask each zone chair to visit the 5 weakest clubs and agree a member-gain target",o:"District Membership Chair",d:"2027-03-15",h:"Every weak club has a written target",ty:"W",pr:"1"}]}
 };
 (function(){var INT=["Treasurer","Two doctors","9 members left","Five people","New members are not","If the Secretary","Net loss","Reports from three","Two clubs are close","One club has no president","Zone 3 has the best","Zone 4 has had","Only 9 of 22","Two zone chairs","One zone is close","Membership fell","5 clubs closed","Women are about","Cabinet runs","Each new team","Average age","Our annual district","Our monthly eye","Two clubs have more","Joint blood","Strong clubs can send","Zone 3's visit","Two zones ran"];
  Object.keys(EX).forEach(function(k){["S","W","O","T"].forEach(function(b){EX[k].items[b].forEach(function(it){it.x=INT.some(function(s){return it.t.indexOf(s)===0})?"i":"e"})})})})();
@@ -531,28 +528,28 @@ function buildPdf(J,D){
  }
  function actions(){
   ensure(40);title("Action plan");
-  var cw=[8,76,30,24,44],xs=[M],i;for(i=0;i<4;i++)xs.push(xs[i]+cw[i]);
-  function head(){fc(NAVY);doc.rect(M,y-4.5,CW,7,"F");["#","What will we do?","Who","Finish by","Done when"].forEach(function(h,k){txt(h,xs[k]+1.5,y,8,"bold",WHITE)});y+=5}
+  var cw=[7,17,68,26,22,42],xs=[M],i;for(i=0;i<5;i++)xs.push(xs[i]+cw[i]);
+  function head(){fc(NAVY);doc.rect(M,y-4.5,CW,7,"F");["#","Priority","What will we do?","Who","Finish by","Done when"].forEach(function(h,k){txt(h,xs[k]+1.5,y,8,"bold",WHITE)});y+=5}
   head();
-  var gp=D.blank?[]:planGroups(D.items,D.acts),n=0;
+  var pg=D.blank?{groups:[],rest:[]}:planGroups(D.acts),n=0;
   function row(a,k){
-   var lw=wrap(a.w||"",cw[1]-3,9),lh=wrap(a.h||"",cw[4]-3,9),n2=Math.max(lw.length,lh.length,D.blank||!a.w?3:1),rh=Math.max(13,n2*4+4);
+   var lw=wrap(a.w||"",cw[2]-3,9),lh=wrap(a.h||"",cw[5]-3,9),n2=Math.max(lw.length,lh.length,D.blank||!a.w?3:1),rh=Math.max(13,n2*4+4);
    if(y-2.5+rh>H-22){newPage();head()}
    if(k%2===0){fc(PALE);doc.rect(M,y-2.5,CW,rh,"F")}
    dc(LINE);doc.setLineWidth(.2);doc.line(M,y-2.5+rh,M+CW,y-2.5+rh);
    txt(String(k+1),xs[0]+1.5,y+1.5,9,"bold",NAVY);
-   lw.forEach(function(l,j){txt(l,xs[1]+1.5,y+1.5+j*4,9)});
-   lines(a.o||"",cw[2]-3,9,3).forEach(function(l,j){txt(l,xs[2]+1.5,y+1.5+j*4,9)});
-   txt(fmtD(a.d),xs[3]+1.5,y+1.5,9);
-   lh.forEach(function(l,j){txt(l,xs[4]+1.5,y+1.5+j*4,9)});
+   txt(a.pr?String(a.pr):"",xs[1]+1.5,y+1.5,9,"bold",NAVY);
+   lw.forEach(function(l,j){txt(l,xs[2]+1.5,y+1.5+j*4,9)});
+   lines(a.o||"",cw[3]-3,9,3).forEach(function(l,j){txt(l,xs[3]+1.5,y+1.5+j*4,9)});
+   txt(fmtD(a.d),xs[4]+1.5,y+1.5,9);
+   lh.forEach(function(l,j){txt(l,xs[5]+1.5,y+1.5+j*4,9)});
    y+=rh}
-  function band(g){var lab=g.other?(gp.length>1?"Other actions":"Actions"):SG[g.b]+": "+g.t,ll=wrap(lab,CW-4,9).slice(0,2),rh=ll.length*4+4;
+  function band(lab){var rh=8;
    if(y-2.5+rh+13>H-22){newPage();head()}
-   fc([226,234,247]);doc.rect(M,y-2.5,CW,rh,"F");ll.forEach(function(l,j){txt(l,M+2,y+1.5+j*4,9,"bold",NAVY)});y+=rh}
-  if(D.blank||!gp.some(function(g){return g.acts.length}))[{},{},{},{},{},{}].forEach(function(a,k){row(a,k)});
-  else gp.forEach(function(g){band(g);
-   if(!g.acts.length){if(y-2.5+8>H-22){newPage();head()}txt("No action yet",M+2,y+1.5,9,"normal",[179,38,30]);y+=8}
-   g.acts.forEach(function(a){row(a,n);n++})});
+   fc([226,234,247]);doc.rect(M,y-2.5,CW,rh,"F");txt(lab,M+2,y+1.5,9,"bold",NAVY);y+=rh}
+  if(D.blank||!planAny(pg))[{},{},{},{},{},{}].forEach(function(a,k){row(a,k)});
+  else{pg.groups.forEach(function(g){band(BX[g.b].t);g.acts.forEach(function(a){row(a,n);n++})});
+   if(pg.rest.length){band("Other actions");pg.rest.forEach(function(a){row(a,n);n++})}}
   y+=5;
  }
  function comments(){
@@ -606,8 +603,9 @@ function reportHtml(D){
  var ns=D.nums.filter(function(n){return n[1]!==""});
  if(ns.length||D.chg.length)h+='<div class="rps"><h4>Our numbers</h4><div class="rn">'+ns.map(function(n){return '<div><b>'+esc(n[1])+'</b><small>'+esc(n[0])+'</small></div>'}).join("")+'</div>'+D.chg.map(function(c){return '<p style="margin:6px 0 0;font-weight:700;color:'+(c.neg?"#b3261e":"#003c73")+'">'+esc(c.t)+'</p>'}).join("")+'</div>';
  h+='<div class="rps"><h4>The four boxes</h4><p style="margin:0 0 6px;font-size:12px;color:#5d5870">Internal = comes from within us. External = comes from outside us.</p><div class="rq">'+ORDER.map(function(b){var r=D.items[b];return '<div style="--c:'+C[b][0]+';--t:'+C[b][1]+'"><h5>'+NM[b]+'</h5>'+(r.length?'<ol>'+r.slice(0,3).map(function(p){return '<li>'+esc(p.t)+'<br><small>'+(XL(p.x)?XL(p.x)+' | ':'')+'Matters '+(p.s||3)+'/5'+(p.e?' | '+esc(p.e):'')+'</small></li>'}).join("")+'</ol>'+(r.length>3?'<small style="padding:0 8px 6px;display:block">+'+(r.length-3)+' more points in the PDF</small>':''):'<p style="margin:6px 8px;color:#5d5870">Nothing written yet.</p>')+'</div>'}).join("")+'</div></div>';
- var gp=planGroups(D.items,D.acts),nn=0;
- h+='<div class="rps"><h4>Action plan</h4>'+(gp.some(function(g){return g.acts.length})?'<table class="ra"><tr><th>#</th><th>What</th><th>Who</th><th>By</th><th>Done when</th></tr>'+gp.map(function(g){return '<tr class="gh"><td colspan="5">'+(g.other?(gp.length>1?'Other actions':'Actions'):'<b>'+SG[g.b]+':</b> '+esc(short(g.t)))+'</td></tr>'+(g.acts.length?g.acts.map(function(a){nn++;return '<tr><td>'+nn+'</td><td>'+esc(a.w)+'</td><td>'+(a.o&&a.o.trim()?esc(a.o):'<span style="color:#b3261e">needs a name</span>')+'</td><td>'+(a.d?esc(fmtD(a.d)):'<span style="color:#b3261e">needs a date</span>')+'</td><td>'+esc(a.h)+'</td></tr>'}).join(""):'<tr><td colspan="5" class="na">No action yet</td></tr>')}).join("")+'</table>':'<p style="margin:0;color:#5d5870">No actions written yet.</p>')+'</div>'+(i.comments&&i.comments.trim()?'<div class="rps"><h4>Additional comments</h4><p style="margin:0">'+esc(i.comments).replace(/\n/g,"<br>")+'</p></div>':'')+'<div class="rf">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></div></div>';
+ var pg=planGroups(D.acts),nn=0;
+ function arow(a){nn++;return '<tr><td>'+nn+'</td><td>'+(a.pr?esc(a.pr):'-')+'</td><td>'+esc(a.w)+'</td><td>'+(a.o&&a.o.trim()?esc(a.o):'<span style="color:#b3261e">needs a name</span>')+'</td><td>'+(a.d?esc(fmtD(a.d)):'<span style="color:#b3261e">needs a date</span>')+'</td><td>'+esc(a.h)+'</td></tr>'}
+ h+='<div class="rps"><h4>Action plan</h4>'+(planAny(pg)?'<table class="ra"><tr><th>#</th><th>Priority</th><th>What</th><th>Who</th><th>By</th><th>Done when</th></tr>'+pg.groups.map(function(g){return '<tr class="gh"><td colspan="6">'+BX[g.b].t+'</td></tr>'+g.acts.map(arow).join("")}).join("")+(pg.rest.length?'<tr class="gh"><td colspan="6">Other actions</td></tr>'+pg.rest.map(arow).join(""):"")+'</table>':'<p style="margin:0;color:#5d5870">No actions written yet.</p>')+'</div>' +(i.comments&&i.comments.trim()?'<div class="rps"><h4>Additional comments</h4><p style="margin:0">'+esc(i.comments).replace(/\n/g,"<br>")+'</p></div>':'')+'<div class="rf">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></div></div>';
  return h;
 }
 function fbUpdate(){var o=$("fbout");if(!o)return;function v(i){return ($(i).value||"").trim()}
@@ -629,28 +627,21 @@ function doPdf(blank,mk){
 }
 function renderActs(){
  var c=cur();
- $("acts").innerHTML=c.acts.map(function(a,i){var g=actGaps(a);return '<div class="act'+(g.length?' bad':'')+'" id="act'+i+'"><label class="f" for="a-p'+i+'">Priority</label><select id="a-p'+i+'" data-a="'+i+'" data-p="p">'+prioOpts((a.p||"").trim())+'</select>'
+ $("acts").innerHTML=c.acts.map(function(a,i){var g=actGaps(a);return '<div class="act'+(g.length?' bad':'')+'" id="act'+i+'"><div class="grid2"><div><label class="f" for="a-t'+i+'">Related to</label><select id="a-t'+i+'" data-a="'+i+'" data-p="ty"><option value="">Choose...</option>'+TY.map(function(t){return '<option value="'+t[0]+'"'+(a.ty===t[0]?' selected':'')+'>'+t[1]+'</option>'}).join("")+'</select></div>'
+ +'<div><label class="f" for="a-r'+i+'">Priority <small>(1 = highest)</small></label><select id="a-r'+i+'" data-a="'+i+'" data-p="pr"><option value="">Choose...</option>'+[1,2,3,4,5].map(function(n){return '<option value="'+n+'"'+(String(a.pr)===String(n)?' selected':'')+'>'+n+'</option>'}).join("")+'</select></div></div>'
  +'<label class="f" for="a-w'+i+'" style="margin-top:10px">Action '+(i+1)+': what will we do?</label><textarea id="a-w'+i+'" rows="2" data-a="'+i+'" data-p="w">'+esc(a.w)+'</textarea>'
  +'<div class="grid2" style="margin-top:10px"><div><label class="f" for="a-o'+i+'">Who is responsible?&nbsp;<span class="req" aria-hidden="true">*</span></label><input type="text" required aria-required="true" placeholder="One name" id="a-o'+i+'" data-a="'+i+'" data-p="o" value="'+esc(a.o)+'"></div>'
  +'<div><label class="f" for="a-d'+i+'">Finish by&nbsp;<span class="req" aria-hidden="true">*</span></label><input type="date" required aria-required="true" id="a-d'+i+'" data-a="'+i+'" data-p="d" value="'+esc(a.d)+'"></div></div>'
  +'<div style="margin-top:10px"><label class="f" for="a-h'+i+'">How will we know it is done? <small>(a number or a clear result)</small></label><input type="text" id="a-h'+i+'" data-a="'+i+'" data-p="h" value="'+esc(a.h)+'"></div>'
  +'<p class="fix" id="fix'+i+'">'+(g.length?'Still needed: '+g.join(" and ")+'.':'')+'</p></div>'}).join("");
 }
-var SG={S:"Strength",W:"Weakness",O:"Opportunity",T:"Threat"};
-function rankedItems(){var o={};ORDER.forEach(function(b){o[b]=ranked(b)});return o}
-function topList(items,n){var o=[];ORDER.forEach(function(b){(items[b]||[]).filter(function(x){return x.t&&x.t.trim()}).slice(0,n).forEach(function(x,i){o.push({b:b,t:x.t.trim(),focus:i===0})})});return o}
-function planGroups(items,acts){var list=acts.filter(function(a){return a.w&&a.w.trim()}),pr=topList(items,3),used=[],g=[];
- pr.forEach(function(p){var m=list.filter(function(a){return (a.p||"").trim()===p.t});m.forEach(function(a){used.push(a)});if(m.length||p.focus)g.push({b:p.b,t:p.t,focus:p.focus,acts:m})});
- var rest=list.filter(function(a){return used.indexOf(a)<0});if(rest.length)g.push({other:true,acts:rest});return g}
-function actBlank(a){return !(a.w&&a.w.trim())&&!(a.o&&a.o.trim())&&!a.d&&!(a.h&&a.h.trim())}
+var TY=[["S","Strength"],["W","Weakness"],["O","Opportunity"],["T","Threat"]];
+function actBlank(a){return !(a.w&&a.w.trim())&&!(a.o&&a.o.trim())&&!a.d&&!(a.h&&a.h.trim())&&!a.ty&&!a.pr}
 function actGaps(a){var m=[];if(actBlank(a))return m;if(!(a.w&&a.w.trim()))m.push("what we will do");if(!(a.o&&a.o.trim()))m.push("a name");if(!a.d)m.push("a date");return m}
-function prioBlock(p){var r=topList(rankedItems(),3).filter(function(x){return x.t===p})[0];
- if(!p)return '<span class="tag">Priority</span><b>Not linked to a priority yet</b>';
- return '<span class="tag">Priority \u00b7 '+(r?SG[r.b]:'earlier point')+'</span><b>'+esc(p)+'</b>'}
-function missPrios(){var acs=cur().acts.filter(function(a){return a.w&&a.w.trim()});return topList(rankedItems(),3).filter(function(p){return p.focus&&!acs.some(function(a){return (a.p||"").trim()===p.t})})}
-function prioOpts(sel){var o='<option value="">Choose a priority...</option>',seen={};
- topList(rankedItems(),3).forEach(function(p){if(seen[p.t])return;seen[p.t]=1;o+='<option value="'+esc(p.t)+'"'+(p.t===sel?' selected':'')+'>'+SG[p.b]+': '+esc(short(p.t))+'</option>'});
- if(sel&&!seen[sel])o+='<option value="'+esc(sel)+'" selected>Earlier point: '+esc(short(sel))+'</option>';return o}
+function planGroups(acts){var list=acts.filter(function(a){return a.w&&a.w.trim()});function byPr(x,y){return (+x.pr||99)-(+y.pr||99)}
+ var groups=[];ORDER.forEach(function(b){var r=list.filter(function(a){return a.ty===b}).sort(byPr);if(r.length)groups.push({b:b,acts:r})});
+ return {groups:groups,rest:list.filter(function(a){return ORDER.indexOf(a.ty)<0}).sort(byPr)}}
+function planAny(pg){return pg.rest.length>0||pg.groups.length>0}
 function ranked(b){return cur().items[b].filter(function(x){return x.t&&x.t.trim()}).slice().sort(function(a,z){return (+z.s||3)-(+a.s||3)})}
 function short(s){s=s.trim().replace(/\s+/g," ");return s.length>110?s.slice(0,107)+"...":s}
 function derived(){
@@ -660,12 +651,8 @@ function derived(){
  ORDER.forEach(function(b){var e=$("cnt-"+b);if(e){var n=c.items[b].filter(function(x){return x.t&&x.t.trim()}).length;e.textContent=n}});
  $("exbar").style.display=c.ex?"":"none";
  $("picks").innerHTML=ORDER.map(function(b){var r=ranked(b).slice(0,3);return '<div class="pk '+b+'"><h3>Top '+BX[b].t.toLowerCase()+'</h3>'+(r.length?'<ol>'+r.map(function(x){return '<li>'+esc(short(x.t))+' <span class="sc">('+(XL(x.x)?XL(x.x).toLowerCase()+', ':'')+'matters '+(x.s||3)+' of 5)</span></li>'}).join("")+'</ol>':'<p class="empty" style="margin:0">Add points in Step 3.</p>')+'</div>'}).join("");
- var foc=topList(rankedItems(),3).filter(function(p){return p.focus}),acs=c.acts.filter(function(a){return a.w&&a.w.trim()});
- function nFor(t){return acs.filter(function(a){return (a.p||"").trim()===t}).length}
- var miss=foc.filter(function(p){return !nFor(p.t)}),inc=c.acts.filter(function(a){return actGaps(a).length}).length;
- var gm=!foc.length?"Write your points in Step 3 first. Then each priority below can get its own action.":(miss.length?miss.length+" of your "+foc.length+" main priorities "+(miss.length===1?"has":"have")+" no action yet.":"Every main priority has an action.");
- if(inc)gm+=" "+inc+(inc===1?" action still needs":" actions still need")+" a name or a date.";else if(foc.length&&!miss.length)gm+=" Each action has a name and a date.";
- $("gap").innerHTML=esc(gm)+(miss.length?'<ul class="gl">'+miss.map(function(p){return '<li>'+SG[p.b]+': '+esc(short(p.t))+'</li>'}).join("")+'</ul>':"");$("gap").className="gapbar"+(foc.length&&!miss.length&&!inc?" ok":"");
+ var inc=c.acts.filter(function(a){return actGaps(a).length}).length,wr=c.acts.filter(function(a){return a.w&&a.w.trim()}).length;
+ $("gap").textContent=inc?inc+(inc===1?" action still needs":" actions still need")+" a name or a date.":(wr?"Every action has a name and a date.":"Write 3 to 5 actions. Each needs a name and a date.");$("gap").className="gapbar"+(!inc&&wr?" ok":"");
  c.acts.forEach(function(a,i){var f=$("fix"+i),box=$("act"+i);if(!f)return;var g=actGaps(a);f.textContent=g.length?"Still needed: "+g.join(" and ")+".":"";if(box)box.classList.toggle("bad",!!g.length)});
  $("sum").value=summary();
 }
@@ -680,10 +667,12 @@ function summary(){
  var ns=L().nums.filter(function(n){return c.nums[n[0]]!==undefined&&c.nums[n[0]]!==""});
  if(ns.length){o.push("","OUR NUMBERS");ns.forEach(function(n){o.push("  "+n[1]+": "+c.nums[n[0]])})}
  ORDER.forEach(function(b){var r=ranked(b);o.push("","TOP "+BX[b].t.toUpperCase());if(!r.length)o.push("  (none written)");r.slice(0,3).forEach(function(x,k){o.push("  "+(k+1)+". "+short(x.t)+" ["+(XL(x.x)?XL(x.x).toLowerCase()+", ":"")+"matters "+(x.s||3)+"/5]"+(x.e?" - "+x.e:""))})});
- var gp=planGroups(rankedItems(),c.acts),nn=0;
- o.push("","ACTION PLAN");if(!gp.some(function(g){return g.acts.length}))o.push("  (none written)");
- else gp.forEach(function(g){if(!g.acts.length&&!g.focus)return;o.push(g.other?(gp.length>1?"  OTHER ACTIONS":"  ACTIONS"):"  FOR "+SG[g.b].toUpperCase()+": "+short(g.t));if(!g.acts.length)o.push("    (no action yet)");
-  g.acts.forEach(function(a){nn++;o.push("    "+nn+". "+a.w.trim().replace(/\n/g," ")+(a.o?" | By: "+a.o:"")+(a.d?" | Finish: "+a.d:"")+(a.h?" | Done when: "+a.h:""))})});
+ var pgp=planGroups(c.acts),nn=0;
+ function aline(a){return (a.pr?"Priority "+a.pr+": ":"")+a.w.trim().replace(/\n/g," ")+(a.o?" | By: "+a.o:"")+(a.d?" | Finish: "+a.d:"")+(a.h?" | Done when: "+a.h:"")}
+ o.push("","ACTION PLAN");
+ if(!planAny(pgp))o.push("  (none written)");
+ else{pgp.groups.forEach(function(g){o.push("  "+BX[g.b].t.toUpperCase());g.acts.forEach(function(a){nn++;o.push("    "+nn+". "+aline(a))})});
+  if(pgp.rest.length){o.push("  OTHER ACTIONS");pgp.rest.forEach(function(a){nn++;o.push("    "+nn+". "+aline(a))})}}
  if(i.comments&&i.comments.trim())o.push("","ADDITIONAL COMMENTS","  "+i.comments.trim().replace(/\n/g,"\n  "));
  o.push("","Created by Ln. Mukesh Kumar Pandey (District 317F)");
  return o.join("\n");
@@ -691,11 +680,11 @@ function summary(){
 document.addEventListener("input",function(e){
  var t=e.target,c=cur();
  if(t.dataset.k){var p=t.dataset.k.split(".");c[p[0]][p[1]]=t.value}
- else if(t.dataset.b&&t.dataset.p){c.items[t.dataset.b][+t.dataset.i][t.dataset.p]=t.value;save();renderActs();derived();return}
+ else if(t.dataset.b&&t.dataset.p){c.items[t.dataset.b][+t.dataset.i][t.dataset.p]=t.value}
  else if(t.dataset.a!==undefined&&t.dataset.p){c.acts[+t.dataset.a][t.dataset.p]=t.value}
  else return;
  save();derived()});
-document.addEventListener("change",function(e){var t=e.target;if(t.dataset.b&&t.dataset.p==="s"){renderActs();derived()}});
+document.addEventListener("change",function(e){var t=e.target;if(t.dataset.b&&t.dataset.p==="s"){derived()}});
 var resetArmed=false,exArmed=false,so=false;
 document.addEventListener("click",function(e){
  var lb=e.target.closest(".lvl button");
@@ -704,9 +693,8 @@ document.addEventListener("click",function(e){
  var c=cur(),a=b.dataset.act;
  if(a==="addq"){var q=L().Q[b.dataset.b][+b.dataset.q];c.items[b.dataset.b].push({q:q,t:"",e:"",s:"3",x:""});save();renderBoxes();derived();var n=c.items[b.dataset.b].length-1;var el=$("t-"+b.dataset.b+n);if(el)el.focus()}
  else if(a==="add"){c.items[b.dataset.b].push({q:"",t:"",e:"",s:"3",x:""});save();renderBoxes();derived();var n2=c.items[b.dataset.b].length-1;var el2=$("t-"+b.dataset.b+n2);if(el2)el2.focus()}
- else if(a==="rm"){c.items[b.dataset.b].splice(+b.dataset.i,1);save();renderBoxes();renderActs();derived()}
- else if(a==="actfor"){var r0=ranked(b.dataset.b)[0];if(!r0)return;var slot=c.acts.find(function(x){return actBlank(x)&&!(x.p&&x.p.trim())});if(!slot){slot={};c.acts.push(slot)}slot.p=r0.t.trim();save();renderActs();derived();var ix=c.acts.indexOf(slot),ta=$("a-w"+ix);if(ta){ta.focus();try{ta.scrollIntoView({block:"center"})}catch(x){}}}
- else if(b.id==="addAct"){var mp=missPrios()[0],sl=c.acts.find(function(x){return actBlank(x)&&!(x.p&&x.p.trim())});if(!sl){sl={};c.acts.push(sl)}if(mp)sl.p=mp.t;save();renderActs();derived();var ix2=c.acts.indexOf(sl),ta2=$("a-w"+ix2);if(ta2){ta2.focus();try{ta2.scrollIntoView({block:"center"})}catch(x){}}}
+ else if(a==="rm"){c.items[b.dataset.b].splice(+b.dataset.i,1);save();renderBoxes();derived()}
+ else if(b.id==="addAct"){c.acts.push({});save();renderActs();derived();var ta2=$("a-w"+(c.acts.length-1));if(ta2){ta2.focus();try{ta2.scrollIntoView({block:"center"})}catch(x){}}}
  else if(b.id==="copy"){if(c.acts.some(function(x){return actGaps(x).length})){$("copied").textContent="Please give every action a name and a date first (Step 5).";setTimeout(function(){$("copied").textContent=""},5000);var f1=document.querySelector(".act.bad");if(f1)f1.scrollIntoView({block:"center"});return}var s=$("sum");s.select();var ok=false;try{ok=document.execCommand("copy")}catch(x){}
   function done(m){$("copied").textContent=m;setTimeout(function(){$("copied").textContent=""},3500)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s.value).then(function(){done("Copied.")},function(){done(ok?"Copied.":"Select the text and copy it.")})}else done(ok?"Copied.":"Select the text and copy it.")}
