@@ -203,3 +203,6 @@ body.sheetopen #lgb-btn,body.sheetopen #lgb-tip{display:none!important}
   html:not(.embed) .composer{position:sticky;bottom:0;z-index:5}
   html:not(.embed) .top{position:static}
 }
+/* credit line: the name and district stay together, so a line never starts with "(" */
+.by strong,.credit strong{white-space:nowrap}
+@media(max-width:360px){.tile{padding:10px 9px}.tile b{font-size:14.5px}.top>.by,.credit{font-size:12.5px}}

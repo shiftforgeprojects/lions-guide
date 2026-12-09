@@ -159,16 +159,58 @@
     return { results: res.slice(0, 6), confident: confident, tentative: tentative, unknown: unknown, qt: qt };
   }
 
+  // Sentence splitter: never breaks after an abbreviation (U.S., Ln., e.g.), a lone initial, or inside brackets,
+  // and keeps a closing bracket or quote with the sentence it ends.
+  var ABBR = /(?:^|[\s(])(?:u\.s|u\.k|ln|lns|dr|mr|mrs|ms|st|no|nos|vs|e\.g|i\.e|etc|approx|inc|ltd|co|jr|sr|lt|gov|prof|fig|vol|dept|est|ph\.d|a\.m|p\.m|[a-z])$/i;
+  function split(text) {
+    var t = String(text || "").replace(/\s+/g, " ").trim().replace(/([a-z]{3}[.!?])([A-Z][a-z])/g, "$1 $2").replace(/([!?])([A-Z])/g, "$1 $2"), out = [], start = 0, depth = 0;
+    for (var i = 0; i < t.length; i++) {
+      var c = t[i];
+      if (c === "(" || c === "[") depth++;
+      else if ((c === ")" || c === "]") && depth > 0) depth--;
+      if ((c === "." || c === "!" || c === "?") && depth === 0) {
+        var j = i; while (j + 1 < t.length && /[.!?]/.test(t[j + 1])) j++;
+        var k = j; while (k + 1 < t.length && /[)\]"'\u201d\u2019]/.test(t[k + 1])) k++;
+        if (k + 1 >= t.length) { i = k; break; }
+        if (t[k + 1] !== " ") { i = k; continue; }
+        var nx = t.slice(k + 2, k + 3), before = t.slice(start, i);
+        if (!/[A-Z0-9\u201c"'(\u2018]/.test(nx)) { i = k; continue; }
+        if (c === "." && ABBR.test(before)) { i = k; continue; }
+        out.push(t.slice(start, k + 1).trim()); start = k + 2; i = k + 1;
+      }
+    }
+    if (start < t.length) out.push(t.slice(start).trim());
+    // a sentence that opens with a bracketed aside belongs to the sentence before it; the aside never starts a line on its own
+    var res = [];
+    out.filter(Boolean).forEach(function (x) {
+      if (x[0] === "(") {
+        var d = 0, e = -1;
+        for (var q = 0; q < x.length; q++) { if (x[q] === "(") d++; else if (x[q] === ")" && --d === 0) { e = q; break; } }
+        if (e > 0) {
+          var aside = x.slice(0, e + 1), rest = x.slice(e + 1).trim();
+          if (res.length) res[res.length - 1] += " " + aside;
+          if (rest) res.push(rest);
+          return;
+        }
+      }
+      res.push(x);
+    });
+    return res;
+  }
+  // A fragment is a piece cut off at a chunk edge: starts lower-case, with a bracket or punctuation, or is only a bracketed aside.
+  function whole(s) { return !/^\d+%/.test(s) && /^[A-Z0-9\u201c"'\u2018]/.test(s) || /^\([A-Z]/.test(s) && !/^\([^)]*\)\.?$/.test(s); }
+
   // Extractive snippet for crawled chunks (entries that only have raw text).
   function snippet(entry, qt, maxSentences) {
-    var text = entry.text || "";
-    var sents = text.replace(/\s+/g, " ").match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [];
+    var sents = split(entry.text || "");
     var qs = new Set(qt);
     var scored = sents.map(function (s, i) {
       var tk = tokens(s), h = 0;
       tk.forEach(function (t) { if (qs.has(t)) h++; });
-      return { s: s.trim(), i: i, h: h };
+      return { s: s, i: i, h: h, ok: whole(s) };
     }).filter(function (x) { return x.s.length > 25; });
+    var good = scored.filter(function (x) { return x.ok; });
+    if (good.length) scored = good;   // cut-off pieces only when nothing else is left
     scored.sort(function (a, b2) { return b2.h - a.h || a.i - b2.i; });
     var pick = scored.slice(0, maxSentences || 3).sort(function (a, b2) { return a.i - b2.i; });
     return pick.map(function (x) { return x.s; }).join(" ");
@@ -254,5 +296,5 @@
     });
   }
 
-  return { build: build, search: search, snippet: snippet, tokens: tokens, intent: intent, docSearch: docSearch, passageSearch: passageSearch };
+  return { build: build, search: search, snippet: snippet, split: split, tokens: tokens, intent: intent, docSearch: docSearch, passageSearch: passageSearch };
 });

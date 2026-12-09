@@ -270,7 +270,7 @@
   }
 
   /* ---------- free, always-on conversational reply: picks the sentences that answer the question ---------- */
-  function sentences(t) { return String(t).split(/(?<=[.!?])\s+(?=[A-Z0-9(])/).filter(function (x) { return x.length > 12; }); }
+  function sentences(t) { return S.split(t).filter(function (x) { return x.length > 12; }); }
   function tuck(msg, say) {
     var cards = [].slice.call(msg.children).filter(function (n) { return n !== say && n.tagName === "ARTICLE" && !n.classList.contains("gen"); });
     if (!cards.length) return;
