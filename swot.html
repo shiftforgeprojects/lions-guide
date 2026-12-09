@@ -306,6 +306,7 @@ function open(){if(blocked||el.classList.contains("on")){blocked=false;el.classL
 function beat(){if(document.visibilityState==="hidden")return;
  post("ping",{app:"swot",device:dev()}).then(function(r){if(!r)return;
   if(r.ok)open();
+  else if(r.reason==="ended")block("This test version has ended","Thank you to everyone who tried the Lions SWOT Planner. The testing period is over. Please ask Ln. Mukesh Kumar Pandey for the latest version.",false);
   else if(r.reason==="closed")block("The planner is closed for now","The Lions SWOT Planner is closed for a short while. Your work is saved on this phone. It will open again by itself, or please try again later.",true);
   else if(r.reason==="full"||r.reason==="busy")block("The planner is full right now","Only a limited number of people can test it at the same time, and every place is taken. Your work is saved on this phone. Please try again in a few minutes.",true)
  }).catch(function(){})}
