@@ -42,6 +42,11 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 6px;b
 #msg.ok{display:block;background:var(--okbg);color:var(--ok)}#msg.err{display:block;background:var(--badbg);color:var(--bad)}
 .q{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.q small{color:var(--mut);display:block}
 .hid{display:none!important}
+.modes{display:grid;gap:8px}
+.mode{display:block;text-align:left;width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:400}
+.mode b{display:block;font-size:16px}.mode span{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.mode[aria-checked=true]{border-color:var(--blue);background:var(--okbg)}
+.mode[aria-checked=true] b::after{content:"  ✓ current";color:var(--ok);font-size:13px}
 .small{color:var(--mut);font-size:13px}
 #lock{max-width:420px;margin:30px auto}
 </style>
@@ -65,7 +70,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 6px;b
     <h2>Right now</h2>
     <div class="big">
       <div class="stat"><b id="liveG">-</b><span>using the Guide</span></div>
-      <div class="stat"><b id="liveS">-</b><span>on the SWOT planner (limit <span id="capNow">-</span>)</span></div>
+      <div class="stat"><b id="liveS">-</b><span>on the SWOT planner (<span id="capNow">-</span>)</span></div>
     </div>
     <p class="small" id="upd" style="margin:8px 0 0"></p>
   </section>
@@ -100,12 +105,17 @@ table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 6px;b
   </section>
 
   <section class="card">
-    <h2>SWOT planner test</h2>
-    <label for="swEnd">Test link works until (it stops working on this date, India time)</label>
-    <div class="row"><input type="date" id="swEnd"><button id="endSave" type="button">Save date</button></div>
-    <label for="swCap">Most people at the same time</label>
-    <div class="row"><input type="number" id="swCap" min="1" max="500" inputmode="numeric"><button id="capSave" type="button">Save limit</button></div>
-    <p class="small">People who stop using it free their place after 3 minutes.</p>
+    <h2>SWOT planner</h2>
+    <p class="h">Choose what people see when they open the SWOT link. It takes effect within a minute, and nobody has to do anything.</p>
+    <div class="modes" id="modes" role="radiogroup" aria-label="SWOT planner status">
+      <button type="button" class="mode" data-mode="open" role="radio"><b>Open to everyone</b><span>Anyone with the link can use it. No limit, no end date.</span></button>
+      <button type="button" class="mode" data-mode="testing" role="radio"><b>Testing only</b><span>Only a set number of people at the same time; others wait.</span></button>
+      <button type="button" class="mode" data-mode="closed" role="radio"><b>Closed for now</b><span>People see a friendly “closed for now” message. Their work stays saved. Switch back to Open and it reopens by itself.</span></button>
+    </div>
+    <div id="capBox" class="hid">
+      <label for="swCap">Most people at the same time (testing only)</label>
+      <div class="row"><input type="number" id="swCap" min="1" max="500" inputmode="numeric"><button id="capSave" type="button">Save</button></div>
+    </div>
   </section>
 
   <section class="card">
@@ -144,12 +154,13 @@ function evs(id,list){var tb=$(id);tb.textContent="";if(!list.length){row(tb,["N
     level_club:"Chose Club",level_zone:"Chose Zone",level_region:"Chose Region",level_district:"Chose District",example:"Used the example",pdf:"Viewed or saved the report",blank:"Saved the blank form",copy:"Copied the summary",feedback:"Used Send to the author"};
   list.forEach(function(r){row(tb,[L[r.name]||r.name,r.n])})}
 function paint(){var s=data.settings,st=data.stats;
-  $("liveG").textContent=st.guide.live;$("liveS").textContent=st.swot.live;$("capNow").textContent=s.swot_cap;$("upd").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+" (refreshes every 30 seconds)";
+  $("liveG").textContent=st.guide.live;$("liveS").textContent=st.swot.live;$("capNow").textContent=({open:"open to everyone",testing:"testing, limit "+s.swot_cap,closed:"closed"})[s.swot_mode];$("upd").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+" (refreshes every 30 seconds)";
   [["vtG",st.guide],["vtS",st.swot]].forEach(function(p){var tb=$(p[0]),x=p[1];tb.textContent="";row(tb,["Today",x.today.visits,x.today.devices]);row(tb,["Last 7 days",x.week.visits,x.week.devices]);row(tb,["Total",x.total.visits,x.total.devices])});
   bars("barG","axG",st.guide.series);bars("barS","axS",st.swot.series);evs("evG",st.guide.events7);evs("evS",st.swot.events7);
   $("pinState").textContent=s.pin_required?"ON":"OFF";$("pinState").className="pill "+(s.pin_required?"on":"off");$("pinToggle").textContent=s.pin_required?"Turn the PIN off (open to everyone)":"Turn the PIN on";
   $("pinNote").textContent=s.pin_set?"A PIN is set. Saving a new one signs everybody out.":"No PIN is set yet. Set one now, or nobody can sign in.";
-  if(document.activeElement!==$("days"))$("days").value=s.session_days;if(document.activeElement!==$("swEnd"))$("swEnd").value=s.swot_end;if(document.activeElement!==$("swCap"))$("swCap").value=s.swot_cap;
+  if(document.activeElement!==$("days"))$("days").value=s.session_days;if(document.activeElement!==$("swCap"))$("swCap").value=s.swot_cap;
+  Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(b){b.setAttribute("aria-checked",b.dataset.mode===s.swot_mode?"true":"false")});$("capBox").classList.toggle("hid",s.swot_mode!=="testing");
   $("logState").textContent=s.log_text?"ON":"OFF";$("logState").className="pill "+(s.log_text?"on":"off");$("logToggle").textContent=s.log_text?"Turn off and erase the list":"Turn on";
   var u=$("unans");u.textContent="";if(!s.log_text)u.appendChild(el("p","Not being kept.","small"));else if(!data.unanswered.length)u.appendChild(el("p","Nothing yet.","small"));
   else data.unanswered.forEach(function(r){var d=el("div",r.text,"q");d.appendChild(el("small",r.ts));u.appendChild(d)})}
@@ -158,7 +169,7 @@ function load(quiet){return call("admin_get").then(function(j){
   data=j;$("lock").classList.add("hid");$("app").classList.remove("hid");paint();return true},
   function(){if(!quiet)say("Cannot reach the server. Check your connection.",true);return false})}
 function start(){clearInterval(timer);load(false).then(function(ok){if(ok)timer=setInterval(function(){if(document.visibilityState!=="hidden")load(true)},30000)})}
-function setv(obj,okText){return call("admin_set",{set:obj}).then(function(j){if(j.ok){say(okText);return load(true)}say("Not saved: "+(({pin_format:"the PIN must be 4 to 20 letters or numbers",date_format:"that date is not valid",cap_format:"the limit must be a whole number from 1 to 500",days_format:"days must be 1 to 90"})[j.reason]||j.reason||"error"),true)},function(){say("Cannot reach the server.",true)})}
+function setv(obj,okText){return call("admin_set",{set:obj}).then(function(j){if(j.ok){say(okText);return load(true)}say("Not saved: "+(({pin_format:"the PIN must be 4 to 20 letters or numbers",mode_format:"unknown choice",cap_format:"the limit must be a whole number from 1 to 500",days_format:"days must be 1 to 90"})[j.reason]||j.reason||"error"),true)},function(){say("Cannot reach the server.",true)})}
 if(!API){$("noapi").style.display="block";$("go").disabled=true}
 $("go").addEventListener("click",function(){tok=$("tok").value.trim();if(!tok)return;try{sessionStorage.setItem("lions_admin",tok)}catch(e){}$("tok").value="";start()});
 $("tok").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
@@ -168,7 +179,9 @@ $("pinSave").addEventListener("click",function(){var v=$("newpin").value.trim();
   if(!confirm("Save this as the new PIN? Everyone who is signed in now will be asked for it again."))return;setv({pin:v},"New PIN saved. Everyone has been signed out.").then(function(){$("newpin").value=""})});
 $("signout").addEventListener("click",function(){if(!confirm("Sign everyone out now?"))return;call("admin_signout").then(function(j){say(j.ok?"Everyone has been signed out.":"Could not sign out.",!j.ok)})});
 $("daysSave").addEventListener("click",function(){setv({session_days:Number($("days").value)},"Saved.")});
-$("endSave").addEventListener("click",function(){setv({swot_end:$("swEnd").value},"Saved. The SWOT test now ends on "+$("swEnd").value+".")});
+Array.prototype.forEach.call(document.querySelectorAll(".mode"),function(b){b.addEventListener("click",function(){var m=b.dataset.mode;if(m===data.settings.swot_mode)return;
+  if(m==="closed"&&!confirm("Close the SWOT planner for everyone for now?"))return;
+  setv({swot_mode:m},({open:"SWOT planner is now open to everyone.",testing:"SWOT planner is now in testing mode.",closed:"SWOT planner is now closed for now."})[m])})});
 $("capSave").addEventListener("click",function(){setv({swot_cap:Number($("swCap").value)},"Saved.")});
 $("logToggle").addEventListener("click",function(){var on=data.settings.log_text;if(on&&!confirm("Turn this off and erase the questions kept so far?"))return;setv({log_text:!on},on?"Switched off. The list was erased.":"Switched on. Only questions with no answer are kept, up to 200 characters each.")});
 $("reset").addEventListener("click",function(){if(!confirm("Erase every visit and usage count? This cannot be undone."))return;call("admin_reset_counts").then(function(j){say(j.ok?"All counts erased.":"Could not reset.",!j.ok);load(true)})});
