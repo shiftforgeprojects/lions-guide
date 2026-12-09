@@ -259,6 +259,7 @@
         log({ type: "unanswered", q: q });
         fallbackCard(q, res.results).forEach(function (n) { msg.appendChild(n); });
       }
+      ev(top || ps.length ? "answered" : "nohit", !top && !ps.length ? q : "");
       if (!top && ps.length) msg.appendChild(chips(starters().slice(0, 3)));
       if (!top && ps.length) pquick(msg, ps);
       generate(q, msg, res, top, ps);
@@ -358,6 +359,7 @@
     });
   }
   function openLibrary() {
+    ev("library");
     loadLib().then(function (lib) {
       var body = h("div", null, []), groups = {}, order = [];
       lib.forEach(function (x) { var k = x.y === "mp4" ? "Videos" : x.y === "page" ? "Resource Center pages" : x.c.replace(/^./, function (m) { return m.toUpperCase(); }); if (!groups[k]) { groups[k] = []; order.push(k); } groups[k].push(x); });
@@ -519,7 +521,7 @@
           g.appendChild(tile(r.label, r.blurb, function () { roleHub(r); }));
         });
         grid.appendChild(h("div", { class: "grp lvl", text: "Planning tools" }));
-        grid.appendChild(h("div", { class: "tiles" }, [tile("SWOT planner", "Plan for your club, zone, region or district (test version, open until 13 Dec 2026)", function () { window.open("swot.html", "_blank", "noopener"); })]));
+        grid.appendChild(h("div", { class: "tiles" }, [tile("SWOT planner", "Plan for your club, zone, region or district (test version, open until 13 Dec 2026)", function () { ev("swot_tile"); window.open("swot.html", "_blank", "noopener"); })]));
       });
     } else {
       [["What is Lions?", "Who we are and how we are organised", "What is Lions Clubs International?"],
@@ -535,7 +537,7 @@
   }
 
   /* ---------- guided tour ---------- */
-  function startTour() { state.tour = 0; showTour(0); }
+  function startTour() { ev("tour"); state.tour = 0; showTour(0); }
   function showTour(i) {
     var ids = KB.tour, e = byId[ids[i]];
     if (!e) return;
@@ -566,6 +568,7 @@
     return h("button", { class: "row", type: "button", onclick: function () { closeSheet(); fn(); } }, [h("span", { text: label }), sub ? h("small", { class: "small", text: sub }) : null]);
   }
   function openTopics() {
+    ev("topics");
     var groups = {}, order = [];
     KB.entries.forEach(function (e) { if (!groups[e.cat]) { groups[e.cat] = []; order.push(e.cat); } groups[e.cat].push(e); });
     var body = h("div", null, []);
@@ -611,10 +614,95 @@
 
   /* ---------- welcome notice: shown each time the app opens ---------- */
   /* ---------- private preview PIN (a soft lock: keeps the audience small; it is not strong security) ---------- */
-  var PIN = "2846789";
+  var PIN = window.LIONS_LOCAL_PIN || "";   // old local lock: only used while LIONS_API (config.js) is empty
+  var API = (window.LIONS_API || "").replace(/\/+$/, "");
+  var srv = { token: null, logText: false };
+  function devId() {
+    var d = ""; try { d = localStorage.getItem("lions_dev") || ""; } catch (e) {}
+    if (!/^[A-Za-z0-9_-]{8,64}$/.test(d)) {
+      var a = new Uint8Array(16); (window.crypto || window.msCrypto).getRandomValues(a);
+      d = "d" + Array.prototype.map.call(a, function (x) { return ("0" + x.toString(16)).slice(-2); }).join("");
+      try { localStorage.setItem("lions_dev", d); } catch (e) {}
+    }
+    return d;
+  }
+  function api(a, payload, ms) {
+    var ctl = window.AbortController ? new AbortController() : null, to = ctl ? setTimeout(function () { ctl.abort(); }, ms || 9000) : 0;
+    var body = { a: a }; for (var k in payload) body[k] = payload[k];
+    return fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined, cache: "no-store" })
+      .then(function (r) { clearTimeout(to); return r.json(); }, function (e) { clearTimeout(to); throw e; });
+  }
+  function getTok() { try { var v = (localStorage.getItem("lg_tok") || "").split("|"); if (v[0] && +v[1] > Date.now()) return { t: v[0], exp: +v[1] }; } catch (e) {} return null; }
+  function setTok(t, exp) { try { localStorage.setItem("lg_tok", t + "|" + (exp ? Date.parse(exp) : Date.now() + 7 * 864e5)); } catch (e) {} srv.token = t; }
+  function clearTok() { try { localStorage.removeItem("lg_tok"); } catch (e) {} srv.token = null; }
+  function ev(name, text) {     // counts a feature use. No names, no typed text (unless the owner switched question-logging on)
+    if (!API) return;
+    var p = { app: "guide", device: devId(), name: name, token: srv.token }; if (text && srv.logText) p.text = String(text).slice(0, 200);
+    try { api("event", p, 6000).catch(function () {}); } catch (e) {}
+  }
+  var beating = false;
+  function track() {            // "I am here": counts the visit and keeps the live number right; also notices a changed PIN
+    if (!API || beating) return; beating = true;
+    function beat() {
+      if (document.visibilityState === "hidden") return;
+      api("ping", { app: "guide", device: devId(), token: srv.token }, 8000).then(function (r) {
+        if (r && r.ok === false && r.reason === "auth") { clearTok(); location.reload(); }
+      }).catch(function () {});
+    }
+    beat(); setInterval(beat, 60000);
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") beat(); });
+  }
   /* Automated test browsers may skip the gates, but only on a local test address, never on the live site. */
   var AUTO = !!navigator.webdriver && /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  function pinDialog(title, intro, onGo) {   // the PIN box; onGo(pin, say, finish) decides what happens
+    var input = h("input", { type: "password", inputmode: "text", autocomplete: "off", autocapitalize: "off", id: "pinIn", "aria-label": "Access PIN", placeholder: "Enter PIN" });
+    var go = h("button", { class: "btn gold", type: "button", text: "Open", id: "pinGo" });
+    var msg = h("p", { class: "pinmsg", id: "pinMsg", role: "alert" });
+    var box = h("div", { class: "dbox", role: "dialog", "aria-modal": "true", "aria-labelledby": "pinTitle" }, [
+      h("img", { class: "dlogo", src: "logo.png", alt: "" }), h("h2", { id: "pinTitle", text: title }), h("p", { text: intro }), input,
+      h("button", { class: "pinshow", type: "button", id: "pinShow", text: "Show PIN", onclick: function () { var t = input.type === "password"; input.type = t ? "text" : "password"; this.textContent = t ? "Hide PIN" : "Show PIN"; input.focus(); } }),
+      msg, h("div", { class: "dbtns" }, [go]),
+      h("p", { class: "small", text: "Do not have a PIN? Please contact Ln. Mukesh Kumar Pandey (District 317F) to request access." })
+    ]);
+    var ov = h("div", { class: "dover pinov", id: "pinGate" }, [box]); document.body.appendChild(ov); input.focus();
+    function press() { go.disabled = true; onGo(input.value.trim(), function (t) { msg.textContent = t; input.value = ""; go.disabled = false; input.focus(); }, function () { ov.remove(); }); }
+    go.addEventListener("click", press);
+    input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); press(); } });
+  }
+  function serverGate(done) {
+    if (/[?&]lock=1\b/.test(location.search)) { clearTok(); try { sessionStorage.removeItem("lg_ok"); } catch (e) {} }
+    var forced = /[?&]pin=1\b/.test(location.search);
+    function start() { setTimeout(function () { done(); track(); }, 150); }
+    function login() {
+      pinDialog("Private preview", "This Lions Guide preview is open to invited reviewers only. Please enter your PIN to continue.", function (pin, say, finish) {
+        if (!pin) return say("Please type your PIN.");
+        api("login", { pin: pin, device: devId() }).then(function (r) {
+          if (r && r.ok) { if (r.token) setTok(r.token, r.exp); finish(); try { sessionStorage.removeItem("lg_ok"); } catch (e) {} start(); return; }
+          var why = r && r.reason;
+          if (why === "locked") say("Too many wrong tries. Please wait " + Math.max(1, Math.ceil((r.wait || 600) / 60)) + " minutes and try again.");
+          else if (why === "notset") say("Access is being set up. Please try again later, or contact Ln. Mukesh Kumar Pandey.");
+          else say("That PIN is not correct" + (r && r.left ? " (" + r.left + (r.left === 1 ? " try" : " tries") + " left)" : "") + ". Please check it and try again, or contact Ln. Mukesh Kumar Pandey for access.");
+        }, function () { say("Cannot reach the server. Please check your internet connection and try again."); });
+      });
+    }
+    function unreachable() {
+      var again = h("button", { class: "btn gold", type: "button", id: "pinRetry", text: "Try again", onclick: function () { ov.remove(); serverGate(done); } });
+      var ov = h("div", { class: "dover pinov", id: "pinGate" }, [h("div", { class: "dbox", role: "dialog", "aria-modal": "true" }, [h("img", { class: "dlogo", src: "logo.png", alt: "" }), h("h2", { text: "Cannot connect" }), h("p", { text: "The Lions Guide could not reach its server. Please check your internet connection and try again." }), h("div", { class: "dbtns" }, [again])])]);
+      document.body.appendChild(ov); again.focus();
+    }
+    api("gate", {}).then(function (g) {
+      if (!g || g.ok !== true) throw new Error("gate");
+      srv.logText = !!g.log_text;
+      if (!g.pin_required) { clearTok(); return start(); }
+      var t = getTok();
+      if (!t || forced) return login();
+      api("check", { token: t.t }).then(function (c) { if (c && c.ok) { srv.token = t.t; start(); } else { clearTok(); login(); } },
+        function () { srv.token = t.t; start(); });     // offline with a sign-in that has not expired yet: let them in
+    }).catch(function () { var t = getTok(); if (t && !forced) { srv.token = t.t; return start(); } unreachable(); });
+  }
   function pinGate(done) {
+    if (API) { if (AUTO && !window.LIONS_API_TEST) return done(); return serverGate(done); }
+    if (!PIN) return done();            // no PIN configured: open to everyone
     if (/[?&]lock=1\b/.test(location.search)) { try { localStorage.removeItem("lg_pin"); sessionStorage.removeItem("lg_ok"); } catch (e) {} }
     var forced = /[?&]pin=1\b/.test(location.search);
     if (AUTO && !forced) return done();
@@ -692,7 +780,7 @@
   segBtns.forEach(function (b) {
     b.addEventListener("click", function () {
       var same = state.mode === b.dataset.mode, onStart = chat.querySelectorAll(".msg").length === 1 && chat.querySelector(".msg.bot .tiles, .msg.bot .hero");
-      state.mode = b.dataset.mode; store.set("lg_mode", state.mode); paintMode();
+      state.mode = b.dataset.mode; store.set("lg_mode", state.mode); paintMode(); ev(state.mode === "member" ? "member" : "new");
       if (same && onStart) return;   // already looking at this tab's start screen: nothing to redo
       state.asked = {}; state.tour = -1;
       welcome();

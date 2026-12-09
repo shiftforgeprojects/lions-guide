@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="color-scheme" content="light dark">
+<title>Lions Guide admin</title>
+<link rel="icon" type="image/png" href="logo.png">
+<style>
+:root{--navy:#003c73;--blue:#0a56a3;--gold:#ffcf06;--bg:#f2f6fc;--card:#fff;--ink:#14213a;--mut:#53607a;--line:#d5deec;--ok:#14663a;--bad:#a8261d;--okbg:#e5f5ec;--badbg:#fdeceb}
+@media (prefers-color-scheme:dark){:root{--bg:#0d1626;--card:#162238;--ink:#e8eefb;--mut:#a9b6cf;--line:#2b3a57;--ok:#7be0a4;--bad:#ff9c93;--okbg:#12301f;--badbg:#3a1a18;--blue:#8db8f5}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+header{background:var(--navy);color:#fff;padding:14px 16px 12px;padding-top:calc(env(safe-area-inset-top) + 14px)}
+header h1{margin:0;font-size:20px}
+.by{font-size:13px;color:#cfe0f5;margin-top:4px}.by strong{color:var(--gold)}
+main{max-width:760px;margin:0 auto;padding:14px;overflow-x:hidden}
+.card{min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:0 0 14px}
+.card h2{margin:0 0 8px;font-size:17px;color:var(--blue)}
+.card p.h{margin:0 0 10px;color:var(--mut);font-size:14px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input[type=text],input[type=password],input[type=number],input[type=date]{width:100%;min-height:46px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+button{font:inherit;min-height:46px;padding:9px 16px;border-radius:12px;border:2px solid var(--blue);background:var(--blue);color:#fff;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme:dark){button{color:#08203f;background:#8db8f5;border-color:#8db8f5}}
+button.alt{background:transparent;color:var(--blue)}
+button.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+button.alt.danger{background:transparent;color:var(--bad)}
+button:disabled{opacity:.55;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1 1 150px}.row>button{flex:0 0 auto}
+.big{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-size:26px;line-height:1.1}.stat span{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right}th:first-child,td:first-child{text-align:left}th{color:var(--mut);font-weight:600;font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:8px}.bars div{flex:1;background:var(--blue);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.bars div:last-child{background:var(--gold)}
+.axis{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;margin-top:2px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-weight:700;font-size:14px}.on{background:var(--okbg);color:var(--ok)}.off{background:var(--badbg);color:var(--bad)}
+#msg{position:sticky;top:0;z-index:5;margin:0 0 12px;padding:10px 12px;border-radius:10px;display:none;font-weight:600}
+#msg.ok{display:block;background:var(--okbg);color:var(--ok)}#msg.err{display:block;background:var(--badbg);color:var(--bad)}
+.q{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.q small{color:var(--mut);display:block}
+.hid{display:none!important}
+.small{color:var(--mut);font-size:13px}
+#lock{max-width:420px;margin:30px auto}
+</style>
+</head>
+<body>
+<header><h1>Lions Guide admin</h1><div class="by">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></div></header>
+<main>
+<div id="msg" role="status" aria-live="polite"></div>
+
+<section class="card" id="lock">
+  <h2>Sign in</h2>
+  <p class="h">Type your admin token (the ADMIN_TOKEN you saved in Supabase). It stays in this tab only and is forgotten when you close it.</p>
+  <label for="tok">Admin token</label>
+  <input type="password" id="tok" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <p style="margin:12px 0 0"><button id="go" type="button">Open dashboard</button></p>
+  <p class="small" id="noapi" style="display:none">This page cannot find the server address. Fill in LIONS_API in config.js first (see supabase/SETUP.md).</p>
+</section>
+
+<div id="app" class="hid">
+  <section class="card">
+    <h2>Right now</h2>
+    <div class="big">
+      <div class="stat"><b id="liveG">-</b><span>using the Guide</span></div>
+      <div class="stat"><b id="liveS">-</b><span>on the SWOT planner (limit <span id="capNow">-</span>)</span></div>
+    </div>
+    <p class="small" id="upd" style="margin:8px 0 0"></p>
+  </section>
+
+  <section class="card">
+    <h2>Visits</h2>
+    <p class="h">A visit is one phone opening it (counted once per 30 minutes). People means different phones. Days follow India time.</p>
+    <h3 style="margin:6px 0 0;font-size:15px">Guide</h3>
+    <table><thead><tr><th></th><th>Visits</th><th>People</th></tr></thead><tbody id="vtG"></tbody></table>
+    <h3 style="margin:14px 0 0;font-size:15px">SWOT planner</h3>
+    <table><thead><tr><th></th><th>Visits</th><th>People</th></tr></thead><tbody id="vtS"></tbody></table>
+    <h3 style="margin:14px 0 0;font-size:15px">Guide, last 14 days</h3><div class="bars" id="barG" aria-label="Guide visits per day"></div><div class="axis" id="axG"></div>
+    <h3 style="margin:14px 0 0;font-size:15px">SWOT planner, last 14 days</h3><div class="bars" id="barS" aria-label="SWOT visits per day"></div><div class="axis" id="axS"></div>
+  </section>
+
+  <section class="card">
+    <h2>What people use (last 7 days)</h2>
+    <table><thead><tr><th>Guide</th><th>Times</th></tr></thead><tbody id="evG"></tbody></table>
+    <table style="margin-top:10px"><thead><tr><th>SWOT planner</th><th>Times</th></tr></thead><tbody id="evS"></tbody></table>
+  </section>
+
+  <section class="card">
+    <h2>Guide PIN</h2>
+    <div class="sw"><div><b>PIN required</b><div class="small">When off, anyone with the link can open the Guide.</div></div><div><span class="pill" id="pinState">-</span></div></div>
+    <p style="margin:10px 0 0"><button id="pinToggle" type="button" class="alt">-</button></p>
+    <label for="newpin">Set a new PIN (4 to 20 letters or numbers)</label>
+    <div class="row"><input type="text" id="newpin" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="New PIN"><button id="pinSave" type="button">Save new PIN</button></div>
+    <p class="small" id="pinNote"></p>
+    <p style="margin:8px 0 0"><button id="signout" type="button" class="alt">Sign everyone out now</button></p>
+    <label for="days">Stay signed in for (days)</label>
+    <div class="row"><input type="number" id="days" min="1" max="90" inputmode="numeric"><button id="daysSave" type="button" class="alt">Save</button></div>
+  </section>
+
+  <section class="card">
+    <h2>SWOT planner test</h2>
+    <label for="swEnd">Test link works until (it stops working on this date, India time)</label>
+    <div class="row"><input type="date" id="swEnd"><button id="endSave" type="button">Save date</button></div>
+    <label for="swCap">Most people at the same time</label>
+    <div class="row"><input type="number" id="swCap" min="1" max="500" inputmode="numeric"><button id="capSave" type="button">Save limit</button></div>
+    <p class="small">People who stop using it free their place after 3 minutes.</p>
+  </section>
+
+  <section class="card">
+    <h2>Questions the Guide could not answer</h2>
+    <div class="sw"><div><b>Keep the text of these questions</b><div class="small">Off by default. People may type personal details, so only switch this on while you are collecting ideas. Switching it off erases what was kept.</div></div><div><span class="pill" id="logState">-</span></div></div>
+    <p style="margin:10px 0"><button id="logToggle" type="button" class="alt">-</button></p>
+    <div id="unans"></div>
+  </section>
+
+  <section class="card">
+    <h2>Tidy up</h2>
+    <p class="h">Removes every visit and usage count, for example after your own testing. It does not touch the PIN or any setting.</p>
+    <button id="reset" type="button" class="alt danger">Reset all counts</button>
+  </section>
+  <p style="text-align:center"><button id="out" type="button" class="alt">Sign out</button></p>
+</div>
+</main>
+<script src="config.js"></script>
+<script>
+(function(){
+"use strict";
+var API=(window.LIONS_API||"").replace(/\/+$/,""),$=function(i){return document.getElementById(i)},tok="",data=null,timer=0;
+try{tok=sessionStorage.getItem("lions_admin")||""}catch(e){}
+function say(t,bad){var m=$("msg");m.textContent=t;m.className=bad?"err":"ok";clearTimeout(say.t);say.t=setTimeout(function(){m.className="";m.textContent=""},bad?9000:4500)}
+function call(a,extra){var b={a:a,admin:tok};for(var k in extra)b[k]=extra[k];
+  return fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b),cache:"no-store"}).then(function(r){return r.json().then(function(j){j._s=r.status;return j})})}
+function el(t,txt,cls){var e=document.createElement(t);if(txt!==undefined)e.textContent=txt;if(cls)e.className=cls;return e}
+function row(tb,cells){var tr=el("tr");cells.forEach(function(c){tr.appendChild(el("td",String(c)))});tb.appendChild(tr)}
+function bars(id,axid,series){var box=$(id),ax=$(axid);box.textContent="";ax.textContent="";var days=[],now=new Date(data.now),map={};series.forEach(function(r){map[r.day]=r});
+  for(var i=13;i>=0;i--){var d=new Date(now.getTime()+5.5*3600e3-i*864e5).toISOString().slice(0,10);days.push(d)}
+  var max=1;days.forEach(function(d){if(map[d]&&map[d].visits>max)max=map[d].visits});
+  days.forEach(function(d){var v=map[d]?map[d].visits:0,b=el("div");b.style.height=Math.max(3,Math.round(v/max*100))+"%";b.title=d+": "+v+" visits";b.setAttribute("aria-label",d+": "+v+" visits");box.appendChild(b)});
+  ax.appendChild(el("span",days[0].slice(5)));ax.appendChild(el("span","max "+max+" a day"));ax.appendChild(el("span",days[13].slice(5)))}
+function evs(id,list){var tb=$(id);tb.textContent="";if(!list.length){row(tb,["Nothing yet",""]);return}
+  var L={member:"Chose “I’m a member”",new:"Chose “I’m new to Lions”",topics:"Opened Browse topics",tour:"Started the tour",answered:"Questions answered",nohit:"Questions with no answer",bubble:"Opened the chat bubble",swot_tile:"Opened the SWOT planner",library:"Opened forms and guides",
+    level_club:"Chose Club",level_zone:"Chose Zone",level_region:"Chose Region",level_district:"Chose District",example:"Used the example",pdf:"Viewed or saved the report",blank:"Saved the blank form",copy:"Copied the summary",feedback:"Used Send to the author"};
+  list.forEach(function(r){row(tb,[L[r.name]||r.name,r.n])})}
+function paint(){var s=data.settings,st=data.stats;
+  $("liveG").textContent=st.guide.live;$("liveS").textContent=st.swot.live;$("capNow").textContent=s.swot_cap;$("upd").textContent="Updated "+new Date().toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+" (refreshes every 30 seconds)";
+  [["vtG",st.guide],["vtS",st.swot]].forEach(function(p){var tb=$(p[0]),x=p[1];tb.textContent="";row(tb,["Today",x.today.visits,x.today.devices]);row(tb,["Last 7 days",x.week.visits,x.week.devices]);row(tb,["Total",x.total.visits,x.total.devices])});
+  bars("barG","axG",st.guide.series);bars("barS","axS",st.swot.series);evs("evG",st.guide.events7);evs("evS",st.swot.events7);
+  $("pinState").textContent=s.pin_required?"ON":"OFF";$("pinState").className="pill "+(s.pin_required?"on":"off");$("pinToggle").textContent=s.pin_required?"Turn the PIN off (open to everyone)":"Turn the PIN on";
+  $("pinNote").textContent=s.pin_set?"A PIN is set. Saving a new one signs everybody out.":"No PIN is set yet. Set one now, or nobody can sign in.";
+  if(document.activeElement!==$("days"))$("days").value=s.session_days;if(document.activeElement!==$("swEnd"))$("swEnd").value=s.swot_end;if(document.activeElement!==$("swCap"))$("swCap").value=s.swot_cap;
+  $("logState").textContent=s.log_text?"ON":"OFF";$("logState").className="pill "+(s.log_text?"on":"off");$("logToggle").textContent=s.log_text?"Turn off and erase the list":"Turn on";
+  var u=$("unans");u.textContent="";if(!s.log_text)u.appendChild(el("p","Not being kept.","small"));else if(!data.unanswered.length)u.appendChild(el("p","Nothing yet.","small"));
+  else data.unanswered.forEach(function(r){var d=el("div",r.text,"q");d.appendChild(el("small",r.ts));u.appendChild(d)})}
+function load(quiet){return call("admin_get").then(function(j){
+  if(!j.ok){if(j.reason==="locked"){say("Too many wrong tries. Wait "+Math.ceil((j.wait||600)/60)+" minutes.",true)}else if(!quiet||j._s===401){say("That token was not accepted.",true)}tok="";try{sessionStorage.removeItem("lions_admin")}catch(e){}$("app").classList.add("hid");$("lock").classList.remove("hid");clearInterval(timer);return false}
+  data=j;$("lock").classList.add("hid");$("app").classList.remove("hid");paint();return true},
+  function(){if(!quiet)say("Cannot reach the server. Check your connection.",true);return false})}
+function start(){clearInterval(timer);load(false).then(function(ok){if(ok)timer=setInterval(function(){if(document.visibilityState!=="hidden")load(true)},30000)})}
+function setv(obj,okText){return call("admin_set",{set:obj}).then(function(j){if(j.ok){say(okText);return load(true)}say("Not saved: "+(({pin_format:"the PIN must be 4 to 20 letters or numbers",date_format:"that date is not valid",cap_format:"the limit must be a whole number from 1 to 500",days_format:"days must be 1 to 90"})[j.reason]||j.reason||"error"),true)},function(){say("Cannot reach the server.",true)})}
+if(!API){$("noapi").style.display="block";$("go").disabled=true}
+$("go").addEventListener("click",function(){tok=$("tok").value.trim();if(!tok)return;try{sessionStorage.setItem("lions_admin",tok)}catch(e){}$("tok").value="";start()});
+$("tok").addEventListener("keydown",function(e){if(e.key==="Enter")$("go").click()});
+$("pinToggle").addEventListener("click",function(){var on=data.settings.pin_required;
+  if(on&&!confirm("Turn the PIN off? Anyone with the link will be able to open the Guide."))return;setv({pin_required:!on},on?"PIN is now OFF. The Guide is open to everyone.":"PIN is now ON.")});
+$("pinSave").addEventListener("click",function(){var v=$("newpin").value.trim();if(!v){say("Type the new PIN first.",true);return}
+  if(!confirm("Save this as the new PIN? Everyone who is signed in now will be asked for it again."))return;setv({pin:v},"New PIN saved. Everyone has been signed out.").then(function(){$("newpin").value=""})});
+$("signout").addEventListener("click",function(){if(!confirm("Sign everyone out now?"))return;call("admin_signout").then(function(j){say(j.ok?"Everyone has been signed out.":"Could not sign out.",!j.ok)})});
+$("daysSave").addEventListener("click",function(){setv({session_days:Number($("days").value)},"Saved.")});
+$("endSave").addEventListener("click",function(){setv({swot_end:$("swEnd").value},"Saved. The SWOT test now ends on "+$("swEnd").value+".")});
+$("capSave").addEventListener("click",function(){setv({swot_cap:Number($("swCap").value)},"Saved.")});
+$("logToggle").addEventListener("click",function(){var on=data.settings.log_text;if(on&&!confirm("Turn this off and erase the questions kept so far?"))return;setv({log_text:!on},on?"Switched off. The list was erased.":"Switched on. Only questions with no answer are kept, up to 200 characters each.")});
+$("reset").addEventListener("click",function(){if(!confirm("Erase every visit and usage count? This cannot be undone."))return;call("admin_reset_counts").then(function(j){say(j.ok?"All counts erased.":"Could not reset.",!j.ok);load(true)})});
+$("out").addEventListener("click",function(){tok="";try{sessionStorage.removeItem("lions_admin")}catch(e){}clearInterval(timer);$("app").classList.add("hid");$("lock").classList.remove("hid")});
+if(tok&&API)start();
+})();
+</script>
+</body>
+</html>

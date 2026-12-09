@@ -150,6 +150,7 @@ footer.credit a{color:#ffcf06}
 <div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="Test access"><div class="lb">
 <h2 id="lockT">This test version has ended</h2>
 <p id="lockP">Thank you to everyone who tried the Lions SWOT Planner. The testing period is over. Please ask Ln. Mukesh Kumar Pandey for the latest version.</p>
+<button type="button" class="btn" id="lockRetry" style="display:none;margin-top:10px">Try again</button>
 <div id="lockPin" style="display:none"><input type="password" inputmode="numeric" id="pinIn" autocomplete="off" aria-label="Access code" placeholder="Access code"><div class="err" id="pinErr" role="status"></div><button type="button" class="btn" id="pinGo">Open</button></div>
 <span class="by">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></span>
 </div></div>
@@ -266,6 +267,7 @@ footer.credit a{color:#ffcf06}
 <div class="ov noprint" id="ov" role="dialog" aria-label="Report preview"><div class="ovbox"><div class="ovbar"><span class="msg" id="rmsg" role="status" style="margin-right:auto"></span><button type="button" class="btn sm" id="rsave">Save as PDF</button><button type="button" class="btn alt sm" id="rclose">Close</button></div><div id="rbody"></div></div></div>
 <footer class="credit">Created by <strong>Ln. Mukesh Kumar Pandey (District 317F)</strong></footer>
 
+<script src="config.js" onerror="void 0"></script>
 <script>
 /* Test lock. Set by the build: mode "date" (ends on a date) or "pin" (needs an access code). Soft lock, kept in the browser. */
 (function(){
@@ -290,6 +292,31 @@ else if(LOCK.mode==="pin"){
  }
 }
 })();
+/* Server side (Supabase): live seat limit, the end date set by the owner, and visit counts. Needs LIONS_API in config.js.
+   If the server cannot be reached the planner simply keeps working under the date lock above. No names or plan contents are ever sent. */
+(function(){
+var API=(window.LIONS_API||"").replace(/\/+$/,"");if(!API)return;
+var el=document.getElementById("lock"),T=document.getElementById("lockT"),P=document.getElementById("lockP"),R=document.getElementById("lockRetry"),blocked=false;
+function dev(){var d="";try{d=localStorage.getItem("lions_dev")||""}catch(e){}
+ if(!/^[A-Za-z0-9_-]{8,64}$/.test(d)){var a=new Uint8Array(16);crypto.getRandomValues(a);d="d"+Array.prototype.map.call(a,function(x){return("0"+x.toString(16)).slice(-2)}).join("");try{localStorage.setItem("lions_dev",d)}catch(e){}}return d}
+function post(a,p){var c=window.AbortController?new AbortController():null,t=c?setTimeout(function(){c.abort()},8000):0,b={a:a};for(var k in p)b[k]=p[k];
+ return fetch(API,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(b),signal:c?c.signal:undefined,cache:"no-store"}).then(function(r){clearTimeout(t);return r.json()},function(e){clearTimeout(t);throw e})}
+function block(title,text,retry){blocked=true;T.textContent=title;P.textContent=text;R.style.display=retry?"inline-block":"none";var pin=document.getElementById("lockPin");if(pin)pin.style.display="none";el.classList.add("on");document.body.style.overflow="hidden"}
+function open(){if(blocked||el.classList.contains("on")){blocked=false;el.classList.remove("on");document.body.style.overflow=""}}
+function beat(){if(document.visibilityState==="hidden")return;
+ post("ping",{app:"swot",device:dev()}).then(function(r){if(!r)return;
+  if(r.ok)open();
+  else if(r.reason==="ended")block("This test version has ended","Thank you to everyone who tried the Lions SWOT Planner. The testing period is over. Please ask Ln. Mukesh Kumar Pandey for the latest version.",false);
+  else if(r.reason==="full"||r.reason==="busy")block("The planner is full right now","Only a limited number of people can test it at the same time, and every place is taken. Your work is saved on this phone. Please try again in a few minutes.",true)
+ }).catch(function(){})}
+R.addEventListener("click",beat);
+beat();setInterval(function(){beat()},blocked?15000:60000);setInterval(function(){if(blocked)beat()},15000);
+document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")beat()});
+var MAP={example:"example",blank:"blank",copy:"copy",pdf:"pdf",fbcopy:"feedback"};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("button");if(!b)return;var n=MAP[b.id]||(b.dataset&&b.dataset.level?"level_"+b.dataset.level:"");
+ if(n&&/^(example|blank|copy|pdf|feedback|level_(club|zone|region|district))$/.test(n))post("event",{app:"swot",device:dev(),name:n}).catch(function(){})},true);
+})();
+
 </script>
 <script src="swot-pdf.js"></script>
 <script>
