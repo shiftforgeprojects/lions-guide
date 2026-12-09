@@ -145,7 +145,7 @@
       h("p", { text: "I would rather say so than guess. Try different words, or pick a topic. For anything official, the Lions team can help directly." }),
       h("div", { class: "srcs" }, [
         h("a", { class: "src", href: "https://www.lionsclubs.org/en/search-results", target: "_blank", rel: "noopener" }, [badge("official"), h("span", { text: "Search lionsclubs.org" })]),
-        h("a", { class: "src", href: "mailto:membership@lionsclubs.org", text: "membership@lionsclubs.org" })
+        h("a", { class: "src", href: "mailto:membership@lionsclubs.org", text: "Email the Lions team: membership@lionsclubs.org" })
       ])
     ]), chips(sug)];
   }
@@ -170,7 +170,29 @@
         if (!data) return [];
         return data.chunks.map(function (c) { return { doc: { id: d.doc.id, t: data.t, u: data.u, tier: data.tier, kind: data.kind }, h: c.h, p: c.p, t: c.t }; });
       });
-    })).then(function (parts) { return S.passageSearch([].concat.apply([], parts), q, 3); });
+    })).then(function (parts) { return S.passageSearch([].concat.apply([], parts), q, 6).filter(function (p) { return readable(p, q); }).slice(0, 3); });
+  }
+  // Page text often opens with the page's own headings run together ("Social Media Social Media Kits Our social media kits are..."). Drop them so the passage starts at the first real sentence.
+  function trimHead(t, p) {
+    var c = p.chunk || {}, heads = [c.doc && c.doc.t, c.h].filter(Boolean), again = true;
+    while (again) { again = false; heads.forEach(function (hd) { if (t.toLowerCase().indexOf(hd.toLowerCase()) === 0 && t.length > hd.length + 20) { t = t.slice(hd.length).replace(/^[\s:\u2013\u2014-]+/, ""); again = true; } }); }
+    var re = /\b(Our|We|The|This|These|For|With|Use|Please|Whether|Learn|If|When|As|Every|Each|It|Designed|A|An|Lions|Leo|Visit|Explore|Find)\s+(?=[a-z])/g, m, cut = -1, head = t.slice(0, 170);
+    while ((m = re.exec(head))) { var pre = head.slice(0, m.index); if (pre.split(/\s+/).filter(Boolean).length >= 3 && !/[.!?:;,]/.test(pre) && !/\b(?:of|and|for|the|to|in|a)\s*$/i.test(pre)) cut = m.index; }
+    if (cut > 0) t = t.slice(cut);
+    return t;
+  }
+  // A passage is shown only if it reads like sentences (not a menu or a list of links) and uses a word from the question.
+  function readable(p, q) {
+    var t = trimHead(String(p.excerpt || ""), p), w = t.split(/\s+/).filter(Boolean);
+    p.excerpt = t;
+    if (w.length < 6) return false;
+    var caps = w.filter(function (x) { return /^[A-Z“"‘']/.test(x); }).length, stops = (t.match(/[.!?](\s|$)/g) || []).length;
+    if (caps / w.length > 0.5 && stops < w.length / 25) return false;           // a menu or link list
+    if (/[a-z]{3}(?:20\d\d|[A-Z][a-z]+ [A-Z])/.test(t) && stops < 2) return false;   // run-together link text
+    var qs = {}; S.tokens(q).forEach(function (x) { qs[x] = 1; });
+    if (!Object.keys(qs).length) return true;
+    var need = Math.min(Object.keys(qs).length, 2), seen = {}; S.tokens(t).forEach(function (x) { if (qs[x]) seen[x] = 1; });
+    return Object.keys(seen).length >= need;
   }
 
   /* ---------- conversation ---------- */
@@ -221,6 +243,7 @@
     var top = (res.confident || res.tentative) ? res.results[0].entry : null;
     Promise.all([docLane(q), loadLib()]).then(function (both) {
       var ps = both[0], libHits = libSearch(both[1], q, 3);
+      var browseAsk = libHits.length > 0 && /\b(videos?|documents?|forms?|downloads?|brochures?|flyers?|presentations?|handbooks?)\b/i.test(q);   // asking for documents or videos: the library is the answer, not a loose passage
       // The real Lions page wins when it matches the question better than a written answer does.
       if (top && preferDocs(q, res, ps)) top = null;
       // A form, guide or page whose title matches the question beats a weak written answer.
@@ -249,7 +272,7 @@
           var det = h("details", { class: "card docs" }, [h("summary", { text: "Read the original wording on lionsclubs.org" })]);
           det.appendChild(passageCards(ps, true));
           msg.appendChild(det);
-        } else {
+        } else if (!browseAsk) {
           msg.appendChild(h("div", { class: "lead", text: "I found this on lionsclubs.org:" }));
           msg.appendChild(passageCards(ps));
         }
@@ -260,10 +283,15 @@
         fallbackCard(q, res.results).forEach(function (n) { msg.appendChild(n); });
       }
       ev(top || ps.length ? "answered" : "nohit", !top && !ps.length ? q : "");
-      if (!top && ps.length) msg.appendChild(chips(starters().slice(0, 3)));
-      if (!top && ps.length) pquick(msg, ps);
+      if (!top && ps.length && !browseAsk) msg.appendChild(chips(starters().slice(0, 3)));
+      if (!top && ps.length && !browseAsk) pquick(msg, ps);
       generate(q, msg, res, top, ps);
       libLane(q, msg, !!top).then(function (n) {
+        if (browseAsk && !top && ps.length && !n) {   // asked for documents or videos but the library has none: fall back to the closest text
+          var ref = msg.querySelector(".chips");
+          msg.insertBefore(h("div", { class: "lead", text: "I found this on lionsclubs.org:" }), ref); msg.insertBefore(passageCards(ps), ref);
+          msg.appendChild(chips(starters().slice(0, 3))); pquick(msg, ps);
+        }
         if (!top && !ps.length && n) { var fb = msg.querySelector(".card h2"); if (fb && /couldn't find/.test(fb.textContent)) fb.closest("article").remove(); }
       });
     });
@@ -594,10 +622,10 @@
       [h("div", { class: "note" }, [h("p", { text: "Preview version for review. This guide is an independent project of District 317F. It is not an official product of Lions Clubs International and has not been published, endorsed or approved by it. Lions, Lions Clubs International and the Lions logo belong to Lions Clubs International and appear here only for identification." })])],
       sec("Where the answers come from", "Answers are written in plain language from lionsclubs.org, including the Standard Club Constitution and By-Laws for FY 2026-27, together with guidance supplied by the creator. Where an answer comes from an official page, a green Official label links to that page so you can read the original."),
       sec("How to use it", ["Ask in your own words, tap a topic, or choose I'm new to Lions or I'm a member to see questions suited to you. If the guide cannot find something, it says so rather than guessing.", "Answers are summaries. Your own club's constitution and by-laws, and the rules of your district and multiple district, may differ. For anything important, such as finances, elections, discipline or membership decisions, confirm with your club officers, your district team or lionsclubs.org."]),
-      sec("Privacy", "There is no account and no sign-up. Your questions are answered on your device and are not sent to a server. Settings such as text size and the preview access PIN are stored only on your device."),
+      sec("Privacy", API ? ["There is no account and no sign-up. Your questions are answered on your device, and the words you type are not sent anywhere" + (srv.logText ? " except as described next." : "."), "While this preview runs, the creator counts visits and which buttons are used, without names or accounts, to see whether the guide is helping." + (srv.logText ? " During this test the questions typed may also be saved so the answers can be improved, so please do not type personal details." : ""), "Settings such as text size and the preview access PIN are stored only on your device."] : "There is no account and no sign-up. Your questions are answered on your device and are not sent to a server. Settings such as text size are stored only on your device."),
       sec("Preview access", [h("p", { text: "This preview asks for a PIN and remembers it on this device for 7 days." }), h("button", { class: "btn ghost", type: "button", id: "lockBtn", text: "Lock now (ask for the PIN again)", onclick: function () { try { localStorage.removeItem("lg_pin"); sessionStorage.removeItem("lg_ok"); } catch (e) {} location.href = location.pathname; } })]),
       sec("Created by", "Ln. Mukesh Kumar Pandey, District 317F. Please share suggestions, corrections and missing topics with the creator."),
-      sec("Version", [h("p", { class: "small", text: "Version " + (KB.meta.version || "?") + (KB.meta.built ? " \u00b7 content checked " + KB.meta.built : "") }), h("p", { class: "small", text: KB.entries.length + " written answers and " + n + " official documents searched." })]),
+      sec("Version", [h("p", { class: "small", text: "Version " + (KB.meta.version || "?") + ((KB.meta.checked || KB.meta.built) ? " \u00b7 content checked " + (KB.meta.checked || KB.meta.built) : "") }), h("p", { class: "small", text: KB.entries.length + " written answers and " + n + " official documents searched." })]),
       [h("p", null, [h("a", { href: "https://www.lionsclubs.org/", target: "_blank", rel: "noopener", text: "Lions Clubs International (lionsclubs.org)" })]),
        h("p", null, [h("a", { href: "https://www.lionsclubs.org/en/member-resource-center", target: "_blank", rel: "noopener", text: "Official Member Resource Center" })])]
     );
