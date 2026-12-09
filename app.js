@@ -323,7 +323,7 @@
     if (!LIBP) LIBP = fetch("library.json").then(function (r) { return r.ok ? r.json() : []; }).catch(function () { return []; });
     return LIBP;
   }
-  var TYPE_WORD = { video: "video", mp4: "video", pdf: "PDF", pptx: "Presentation", ppt: "Presentation", docx: "Word", doc: "Word", xlsx: "Excel", jpg: "Image", page: "Web page", ai: "Design file" };
+  var TYPE_WORD = { video: "Video", mp4: "Video", pdf: "PDF", pptx: "Presentation", ppt: "Presentation", docx: "Word", doc: "Word", xlsx: "Excel", jpg: "Image", page: "Web page", ai: "Design file" };
   function libSearch(lib, q, n) {
     q = q.replace(/\bsuspend(s|ed|ing)?\b/gi, "suspension");
     var qt = S.tokens(q), browse = /\b(documents?|videos?|forms?|library|downloads?|resources?|brochures?|flyers?|presentations?|applications?|guides?|handbooks?)\b/i.test(q);
@@ -346,7 +346,7 @@
       var x = r.x || r;
       return h("a", { class: "libitem", href: x.u || LIBU + x.i, target: "_blank", rel: "noopener" }, [
         h("b", { text: x.t }),
-        h("div", { class: "where", text: [TYPE_WORD[x.y] || x.y, x.p ? x.p + (x.p === "1" ? " page" : " pages") : null, x.c, x.d].filter(Boolean).join(" · ") }),
+        h("div", { class: "where", text: [TYPE_WORD[x.y] || x.y, x.p ? x.p + (x.p === "1" ? " page" : " pages") : null, x.c && x.c.toLowerCase() !== String(TYPE_WORD[x.y] || x.y).toLowerCase() ? x.c : null, x.d].filter(Boolean).join(" · ") }),
         x.s ? h("p", { text: x.s }) : null
       ]);
     })));
