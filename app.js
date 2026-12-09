@@ -175,7 +175,7 @@
   // Page text often opens with the page's own headings run together ("Social Media Social Media Kits Our social media kits are..."). Drop them so the passage starts at the first real sentence.
   function trimHead(t, p) {
     var c = p.chunk || {}, heads = [c.doc && c.doc.t, c.h].filter(Boolean), again = true;
-    while (again) { again = false; heads.forEach(function (hd) { if (t.toLowerCase().indexOf(hd.toLowerCase()) === 0 && t.length > hd.length + 20) { t = t.slice(hd.length).replace(/^[\s:\u2013\u2014-]+/, ""); again = true; } }); }
+    while (again) { again = false; heads.forEach(function (hd) { if (t.toLowerCase().indexOf(hd.toLowerCase()) === 0 && t.length > hd.length + 20) { var rest = t.slice(hd.length).replace(/^[\s:\u2013\u2014-]+/, ""); if (/^[A-Z0-9\u201c"]/.test(rest)) { t = rest; again = true; } } }); }
     var re = /\b(Our|We|The|This|These|For|With|Use|Please|Whether|Learn|If|When|As|Every|Each|It|Designed|A|An|Lions|Leo|Visit|Explore|Find)\s+(?=[a-z])/g, m, cut = -1, head = t.slice(0, 170);
     while ((m = re.exec(head))) { var pre = head.slice(0, m.index); if (pre.split(/\s+/).filter(Boolean).length >= 3 && !/[.!?:;,]/.test(pre) && !/\b(?:of|and|for|the|to|in|a)\s*$/i.test(pre)) cut = m.index; }
     if (cut > 0) t = t.slice(cut);
