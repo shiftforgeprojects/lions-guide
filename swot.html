@@ -92,6 +92,7 @@ details.box[open]>summary::after{content:"\2212"}
 .pk h3{font-size:16px;color:var(--c);margin-bottom:4px}.pk ol{margin:0;padding-left:22px}.pk li{margin:3px 0}.pk .sc{font-size:14px;color:var(--mute)}
 .ideas{list-style:none;padding:0;margin:0;display:grid;gap:8px}
 .ideas li{display:flex;flex-direction:column;gap:6px;border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;background:var(--card)}
+.act .grid2{align-items:end}.gapbar .gl{margin:6px 0 0;padding-left:18px;font-weight:600}.prow{border:1.5px dashed var(--line);border-radius:10px;padding:6px 10px;margin-bottom:8px;background:var(--card)}.prow .tag{font-size:13px;font-weight:700;color:var(--mute);display:block}.prow b{display:block;font-weight:700}
 .gapbar{margin:0 0 12px;padding:9px 12px;border-radius:10px;background:#fdeceb;color:#8a1f17;font-weight:700}.gapbar.ok{background:#e5f5ec;color:#14663a}.sc.nope{color:#b3261e;font-weight:700}.req{color:#b3261e;font-weight:700}.fix{margin:6px 0 0;color:#b3261e;font-weight:700;font-size:14px}.act.bad{border-color:#b3261e}.ra .gh td{background:#eef3fb;font-weight:600}.ra .na{color:#b3261e;font-style:italic}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .req,:root:not([data-theme="light"]) .fix,:root:not([data-theme="light"]) .sc.nope{color:#ff9c93}}
 .ideas .tag{font-size:13px;font-weight:700;color:var(--mute);display:block}
@@ -230,9 +231,6 @@ footer.credit a{color:#ffcf06}
 <h2 id="s5"><span class="n">5</span>Action plan</h2>
 <p class="help">A plan only works when each action has one name and a date, so both are required (marked <span class="req" aria-hidden="true">*</span>). Aim for 3 to 5 actions you can really finish this year.</p>
 <div class="gapbar" id="gap" role="status"></div>
-<h3 style="font-size:18px;margin:0 0 8px">Your main priorities</h3>
-<p class="help">Tap the button to start an action for a priority. Every action needs one name and a date (<span class="req" aria-hidden="true">*</span>).</p>
-<ul class="ideas" id="prios"></ul>
 <h3 style="font-size:18px;margin:18px 0 8px">Our actions</h3>
 <div id="acts"></div>
 <button type="button" class="btn alt sm noprint" id="addAct">Add another action</button>
@@ -631,10 +629,10 @@ function doPdf(blank,mk){
 }
 function renderActs(){
  var c=cur();
- $("acts").innerHTML=c.acts.map(function(a,i){var g=actGaps(a);return '<div class="act'+(g.length?' bad':'')+'" id="act'+i+'"><label class="f" for="a-p'+i+'">This action is for</label><select id="a-p'+i+'" data-a="'+i+'" data-p="p">'+prioOpts((a.p||"").trim())+'</select>'
+ $("acts").innerHTML=c.acts.map(function(a,i){var g=actGaps(a);return '<div class="act'+(g.length?' bad':'')+'" id="act'+i+'"><label class="f" for="a-p'+i+'">Priority</label><select id="a-p'+i+'" data-a="'+i+'" data-p="p">'+prioOpts((a.p||"").trim())+'</select>'
  +'<label class="f" for="a-w'+i+'" style="margin-top:10px">Action '+(i+1)+': what will we do?</label><textarea id="a-w'+i+'" rows="2" data-a="'+i+'" data-p="w">'+esc(a.w)+'</textarea>'
- +'<div class="grid2" style="margin-top:10px"><div><label class="f" for="a-o'+i+'">Who is responsible? <span class="req" aria-hidden="true">*</span></label><input type="text" required aria-required="true" placeholder="One name" id="a-o'+i+'" data-a="'+i+'" data-p="o" value="'+esc(a.o)+'"></div>'
- +'<div><label class="f" for="a-d'+i+'">Finish by <span class="req" aria-hidden="true">*</span></label><input type="date" required aria-required="true" id="a-d'+i+'" data-a="'+i+'" data-p="d" value="'+esc(a.d)+'"></div></div>'
+ +'<div class="grid2" style="margin-top:10px"><div><label class="f" for="a-o'+i+'">Who is responsible?&nbsp;<span class="req" aria-hidden="true">*</span></label><input type="text" required aria-required="true" placeholder="One name" id="a-o'+i+'" data-a="'+i+'" data-p="o" value="'+esc(a.o)+'"></div>'
+ +'<div><label class="f" for="a-d'+i+'">Finish by&nbsp;<span class="req" aria-hidden="true">*</span></label><input type="date" required aria-required="true" id="a-d'+i+'" data-a="'+i+'" data-p="d" value="'+esc(a.d)+'"></div></div>'
  +'<div style="margin-top:10px"><label class="f" for="a-h'+i+'">How will we know it is done? <small>(a number or a clear result)</small></label><input type="text" id="a-h'+i+'" data-a="'+i+'" data-p="h" value="'+esc(a.h)+'"></div>'
  +'<p class="fix" id="fix'+i+'">'+(g.length?'Still needed: '+g.join(" and ")+'.':'')+'</p></div>'}).join("");
 }
@@ -646,7 +644,11 @@ function planGroups(items,acts){var list=acts.filter(function(a){return a.w&&a.w
  var rest=list.filter(function(a){return used.indexOf(a)<0});if(rest.length)g.push({other:true,acts:rest});return g}
 function actBlank(a){return !(a.w&&a.w.trim())&&!(a.o&&a.o.trim())&&!a.d&&!(a.h&&a.h.trim())}
 function actGaps(a){var m=[];if(actBlank(a))return m;if(!(a.w&&a.w.trim()))m.push("what we will do");if(!(a.o&&a.o.trim()))m.push("a name");if(!a.d)m.push("a date");return m}
-function prioOpts(sel){var o='<option value="">Not linked to a priority</option>',seen={};
+function prioBlock(p){var r=topList(rankedItems(),3).filter(function(x){return x.t===p})[0];
+ if(!p)return '<span class="tag">Priority</span><b>Not linked to a priority yet</b>';
+ return '<span class="tag">Priority \u00b7 '+(r?SG[r.b]:'earlier point')+'</span><b>'+esc(p)+'</b>'}
+function missPrios(){var acs=cur().acts.filter(function(a){return a.w&&a.w.trim()});return topList(rankedItems(),3).filter(function(p){return p.focus&&!acs.some(function(a){return (a.p||"").trim()===p.t})})}
+function prioOpts(sel){var o='<option value="">Choose a priority...</option>',seen={};
  topList(rankedItems(),3).forEach(function(p){if(seen[p.t])return;seen[p.t]=1;o+='<option value="'+esc(p.t)+'"'+(p.t===sel?' selected':'')+'>'+SG[p.b]+': '+esc(short(p.t))+'</option>'});
  if(sel&&!seen[sel])o+='<option value="'+esc(sel)+'" selected>Earlier point: '+esc(short(sel))+'</option>';return o}
 function ranked(b){return cur().items[b].filter(function(x){return x.t&&x.t.trim()}).slice().sort(function(a,z){return (+z.s||3)-(+a.s||3)})}
@@ -663,8 +665,7 @@ function derived(){
  var miss=foc.filter(function(p){return !nFor(p.t)}),inc=c.acts.filter(function(a){return actGaps(a).length}).length;
  var gm=!foc.length?"Write your points in Step 3 first. Then each priority below can get its own action.":(miss.length?miss.length+" of your "+foc.length+" main priorities "+(miss.length===1?"has":"have")+" no action yet.":"Every main priority has an action.");
  if(inc)gm+=" "+inc+(inc===1?" action still needs":" actions still need")+" a name or a date.";else if(foc.length&&!miss.length)gm+=" Each action has a name and a date.";
- $("gap").textContent=gm;$("gap").className="gapbar"+(foc.length&&!miss.length&&!inc?" ok":"");
- $("prios").innerHTML=foc.length?foc.map(function(p){var n=nFor(p.t);return '<li><div><span class="tag">'+SG[p.b]+' that matters most</span>'+esc(short(p.t))+(n?' <span class="sc">('+n+(n===1?' action':' actions')+')</span>':' <span class="sc nope">(no action yet)</span>')+'</div><button type="button" class="btn alt sm noprint" data-act="actfor" data-b="'+p.b+'">'+(n?'Add another action for this':'Add an action for this')+'</button></li>'}).join(""):'<li style="border-style:solid"><div>Your main priorities appear here once you have written points in the boxes.</div></li>';
+ $("gap").innerHTML=esc(gm)+(miss.length?'<ul class="gl">'+miss.map(function(p){return '<li>'+SG[p.b]+': '+esc(short(p.t))+'</li>'}).join("")+'</ul>':"");$("gap").className="gapbar"+(foc.length&&!miss.length&&!inc?" ok":"");
  c.acts.forEach(function(a,i){var f=$("fix"+i),box=$("act"+i);if(!f)return;var g=actGaps(a);f.textContent=g.length?"Still needed: "+g.join(" and ")+".":"";if(box)box.classList.toggle("bad",!!g.length)});
  $("sum").value=summary();
 }
@@ -705,7 +706,7 @@ document.addEventListener("click",function(e){
  else if(a==="add"){c.items[b.dataset.b].push({q:"",t:"",e:"",s:"3",x:""});save();renderBoxes();derived();var n2=c.items[b.dataset.b].length-1;var el2=$("t-"+b.dataset.b+n2);if(el2)el2.focus()}
  else if(a==="rm"){c.items[b.dataset.b].splice(+b.dataset.i,1);save();renderBoxes();renderActs();derived()}
  else if(a==="actfor"){var r0=ranked(b.dataset.b)[0];if(!r0)return;var slot=c.acts.find(function(x){return actBlank(x)&&!(x.p&&x.p.trim())});if(!slot){slot={};c.acts.push(slot)}slot.p=r0.t.trim();save();renderActs();derived();var ix=c.acts.indexOf(slot),ta=$("a-w"+ix);if(ta){ta.focus();try{ta.scrollIntoView({block:"center"})}catch(x){}}}
- else if(b.id==="addAct"){c.acts.push({});save();renderActs()}
+ else if(b.id==="addAct"){var mp=missPrios()[0],sl=c.acts.find(function(x){return actBlank(x)&&!(x.p&&x.p.trim())});if(!sl){sl={};c.acts.push(sl)}if(mp)sl.p=mp.t;save();renderActs();derived();var ix2=c.acts.indexOf(sl),ta2=$("a-w"+ix2);if(ta2){ta2.focus();try{ta2.scrollIntoView({block:"center"})}catch(x){}}}
  else if(b.id==="copy"){if(c.acts.some(function(x){return actGaps(x).length})){$("copied").textContent="Please give every action a name and a date first (Step 5).";setTimeout(function(){$("copied").textContent=""},5000);var f1=document.querySelector(".act.bad");if(f1)f1.scrollIntoView({block:"center"});return}var s=$("sum");s.select();var ok=false;try{ok=document.execCommand("copy")}catch(x){}
   function done(m){$("copied").textContent=m;setTimeout(function(){$("copied").textContent=""},3500)}
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s.value).then(function(){done("Copied.")},function(){done(ok?"Copied.":"Select the text and copy it.")})}else done(ok?"Copied.":"Select the text and copy it.")}
