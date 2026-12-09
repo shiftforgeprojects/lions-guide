@@ -191,3 +191,15 @@ footer.credit{flex:none;background:#003c73;color:#cfe0f5;border-top:3px solid #f
 footer.credit strong{color:#ffcf06}
 .embed footer.credit{display:none}
 .top>.by{margin:0;color:#cfe0f5;font-weight:400;font-size:13px;line-height:1.2;text-align:left;margin-left:4px}.top>.by strong{color:#ffcf06;font-weight:700}
+
+.sheet .iconbtn{width:52px;height:52px;touch-action:manipulation;cursor:pointer}.scrim{cursor:pointer}
+body.sheetopen #lgb-btn,body.sheetopen #lgb-tip{display:none!important}
+
+/* Short screens (most phones, and every phone held sideways): the whole page scrolls, so the header and footer
+   no longer squeeze the chat down to a sliver. The message box stays pinned at the bottom of the screen. */
+@media (max-height:800px){
+  html:not(.embed) body{height:auto;min-height:100dvh;overflow:visible}
+  html:not(.embed) #chat{flex:1 0 auto;overflow:visible;min-height:46dvh;scroll-behavior:auto}
+  html:not(.embed) .composer{position:sticky;bottom:0;z-index:5}
+  html:not(.embed) .top{position:static}
+}

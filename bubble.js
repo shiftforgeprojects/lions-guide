@@ -10,11 +10,12 @@
   css.textContent =
     "#lgb-btn{position:fixed;right:18px;bottom:18px;z-index:2147483000;width:62px;height:62px;border-radius:50%;border:0;cursor:pointer;background:#ffcf06;color:#003c73;box-shadow:0 6px 20px rgba(0,40,90,.35);display:grid;place-items:center;font:700 13px/1 system-ui,sans-serif}" +
     "#lgb-btn svg{width:30px;height:30px}#lgb-btn:focus-visible{outline:3px solid #003c73;outline-offset:3px}" +
-    "#lgb-tip{position:fixed;right:90px;bottom:30px;z-index:2147483000;background:#003c73;color:#fff;padding:9px 13px;border-radius:12px;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,40,90,.3)}" +
+    "#lgb-tip{pointer-events:none;position:fixed;right:90px;bottom:30px;z-index:2147483000;background:#003c73;color:#fff;padding:9px 13px;border-radius:12px;font:600 14px/1.2 system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,40,90,.3)}" +
     "#lgb-panel{position:fixed;right:18px;bottom:92px;z-index:2147483001;width:400px;height:min(680px,calc(100vh - 112px));border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 12px 40px rgba(0,30,80,.4);display:none;border:1px solid #c9d6ea}" +
     "#lgb-panel.on{display:block}#lgb-panel iframe{width:100%;height:100%;border:0;display:block}" +
+    "@media (max-height:260px){#lgb-btn,#lgb-tip{display:none!important}}" +
     "@media (max-width:560px){#lgb-panel{right:0;bottom:0;width:100%;height:100%;border-radius:0}#lgb-panel.on~#lgb-btn{display:none}#lgb-close{display:grid!important}}" +
-    "#lgb-close{display:none;position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#ffcf06;color:#003c73;font:700 20px/1 system-ui;place-items:center;cursor:pointer}";
+    "#lgb-panel.on #lgb-close{display:grid}#lgb-close{display:none;position:absolute;right:10px;top:10px;z-index:2;width:38px;height:38px;border-radius:50%;border:0;background:#ffcf06;color:#003c73;font:700 20px/1 system-ui;place-items:center;cursor:pointer}";
   var bot = me && me.getAttribute("data-bottom");
   if (bot) css.textContent += "#lgb-btn{bottom:" + bot + "px!important}#lgb-tip{bottom:" + (parseInt(bot, 10) + 12) + "px!important}";
   document.head.appendChild(css);
@@ -34,6 +35,14 @@
   window.addEventListener("message", function (e) { if (e.data === "lg-close" && frame && e.source === frame.contentWindow) { toggle(false); frame.remove(); frame = null; } });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && open) toggle(false); });
   panel.appendChild(x);
-  function mount() { document.body.appendChild(panel); document.body.appendChild(btn); document.body.appendChild(tip); setTimeout(function () { if (!open) tip.style.display = "none"; }, 9000); }
+  var above = me && me.getAttribute("data-above");
+  function place() {
+    if (!above) return;
+    var el = document.querySelector(above); if (!el) return;
+    var r = el.getBoundingClientRect(), bt = Math.max(18, Math.round(window.innerHeight - r.top + 10));
+    btn.style.setProperty("bottom", bt + "px", "important"); tip.style.setProperty("bottom", (bt + 12) + "px", "important");
+  }
+  if (above) { var raf = 0, soon = function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; place(); }); }; window.addEventListener("scroll", soon, { passive: true }); document.addEventListener("scroll", soon, { passive: true, capture: true }); window.addEventListener("touchmove", soon, { passive: true }); window.addEventListener("resize", place); window.addEventListener("orientationchange", function () { setTimeout(place, 300); }); if (window.visualViewport) window.visualViewport.addEventListener("resize", place); setInterval(place, 1000); }
+  function mount() { document.body.appendChild(panel); document.body.appendChild(btn); document.body.appendChild(tip); place(); setTimeout(function () { if (!open) tip.style.display = "none"; }, 9000); }
   if (document.body) mount(); else document.addEventListener("DOMContentLoaded", mount);
 })();

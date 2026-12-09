@@ -39,10 +39,11 @@
   function addUser(text) {
     chat.appendChild(h("div", { class: "msg me" }, [h("span", { text: text })]));
   }
+  function toTop() { (getComputedStyle(chat).overflowY === "visible" ? window : chat).scrollTo({ top: 0, behavior: "instant" }); }
   function addBot(nodes, still) {
     var m = h("div", { class: "msg bot" }, nodes);
     chat.appendChild(m);
-    if (still) { chat.scrollTo({ top: 0, behavior: "instant" }); return m; }   // a start screen stays at the top and never auto-scrolls
+    if (still) { toTop(); return m; }   // a start screen stays at the top and never auto-scrolls
     requestAnimationFrame(function () { m.scrollIntoView({ block: "start" }); });
     // answers grow after they first appear (documents, details): keep the top of the answer in view for a moment, unless the reader scrolls
     if (window.ResizeObserver) {
@@ -553,12 +554,12 @@
   function openSheet(title, body) {
     document.getElementById("sheetTitle").textContent = title;
     var b = document.getElementById("sheetBody"); b.textContent = ""; b.appendChild(body);
-    sheet.classList.add("open"); scrim.classList.add("open");
+    sheet.classList.add("open"); scrim.classList.add("open"); document.body.classList.add("sheetopen");
     document.getElementById("sheetClose").focus();
   }
-  function closeSheet() { sheet.classList.remove("open"); scrim.classList.remove("open"); }
-  scrim.addEventListener("click", closeSheet);
-  document.getElementById("sheetClose").addEventListener("click", closeSheet);
+  function closeSheet() { sheet.classList.remove("open"); scrim.classList.remove("open"); document.body.classList.remove("sheetopen"); }
+  ["click", "touchend"].forEach(function (ev) { scrim.addEventListener(ev, function (e) { if (e.target === scrim) { e.preventDefault(); closeSheet(); } }); });
+  ["click", "touchend", "pointerup"].forEach(function (ev) { document.getElementById("sheetClose").addEventListener(ev, function (e) { e.preventDefault(); closeSheet(); }); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeSheet(); });
 
   function row(label, fn, sub) {
@@ -695,7 +696,7 @@
       if (same && onStart) return;   // already looking at this tab's start screen: nothing to redo
       state.asked = {}; state.tour = -1;
       welcome();
-      chat.scrollTo({ top: 0, behavior: "instant" });
+      toTop();
     });
   });
   paintMode();
@@ -740,8 +741,8 @@
   pinGate(function () { disclaimer(function () {
     welcome();
     // On a wide screen, show the chat bubble on this same page so the site and the bubble can be compared
-    if (!/[?&]embed=1\b/.test(location.search) && !AUTO && window.innerWidth >= 900) {
-      var b = document.createElement("script"); b.src = "bubble.js"; b.defer = true; b.setAttribute("data-url", "./"); document.body.appendChild(b);
+    if (!/[?&]embed=1\b/.test(location.search) && !AUTO) {
+      var b = document.createElement("script"); b.src = "bubble.js"; b.defer = true; b.setAttribute("data-url", "./"); b.setAttribute("data-above", ".composer"); document.body.appendChild(b);
     }
   }); });
   if (!showHash() && params.get("q")) ask(params.get("q"));

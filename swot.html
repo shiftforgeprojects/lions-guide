@@ -38,7 +38,7 @@ main{padding:10px 0 0}
 .card h2 .n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#ffcf06;color:#003c73;font:700 14px system-ui,sans-serif}
 .help{color:var(--mute);font-size:14px;margin:4px 0 10px;max-width:70ch}
 .how{background:var(--gold-t);border-left:5px solid var(--gold);border-radius:10px;padding:8px 12px;margin:0 0 10px}
-.how summary{font-weight:700;cursor:pointer}
+.how summary{font-weight:700;cursor:pointer;padding:10px 0}
 .how .hw{margin:8px 0 2px;font-size:14px}.how .who,.how .ag{margin:4px 0;padding-left:20px;font-size:14px}.how .who li,.how .ag li{margin:3px 0}
 label.f{display:block;font-weight:600;font-size:14px;margin:0 0 2px}
 label.f small{display:block;font-weight:400;color:var(--mute);font-size:12.5px}
@@ -65,7 +65,7 @@ details.box[open]>summary::after{content:"\2212"}
 .box .body{padding:10px}
 .box p.ex{font-size:13px;color:var(--mute);margin:0 0 8px}
 .qs{margin:0 0 8px}
-.qs summary{cursor:pointer;font-weight:600;color:var(--c);padding:4px 0}
+.qs summary{cursor:pointer;font-weight:600;color:var(--c);padding:13px 0}
 .qs ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}
 .qs button{font:inherit;font-size:14px;text-align:left;width:100%;background:var(--ct);color:var(--ink);border:1px solid var(--c);border-radius:8px;padding:6px 8px;cursor:pointer}
 .qs button::before{content:"+ ";font-weight:700;color:var(--c)}
@@ -73,7 +73,7 @@ details.box[open]>summary::after{content:"\2212"}
 .item .q{font-size:13px;color:var(--mute);margin:0 0 4px}
 .item .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 .item .row label{font-size:12.5px;font-weight:600;display:block;margin-bottom:2px}
-.item .rm{margin-top:4px;font:inherit;font-size:14px;background:none;border:none;color:var(--t);cursor:pointer;padding:2px 0;text-decoration:underline}
+.item .rm{margin-top:4px;font:inherit;font-size:14px;background:none;border:none;color:var(--t);cursor:pointer;padding:13px 10px;margin-left:-10px;text-decoration:underline}
 .sr{position:absolute;left:-9999px}
 .btn{font:inherit;font-weight:600;border-radius:10px;padding:9px 16px;cursor:pointer;border:2px solid var(--blue);background:var(--blue);color:#fff;box-shadow:0 1px 2px rgba(0,30,80,.22);transition:transform .08s,filter .15s}
 .btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
@@ -310,7 +310,7 @@ zone:{label:"Zone",unit:"zone",nameLab:"Zone name or number",
  S:["Which clubs are strong and able to help others?","Do clubs do joint projects together?","Do most clubs attend zone meetings?","Is the Zone Chair known and trusted by clubs?","Do clubs share ideas and help each other?","Do we have good leaders ready for next year?"],
  W:["Which clubs are struggling or may close?","Which clubs do not report or pay dues on time?","Do clubs work alone with little contact?","Do clubs miss district programmes and deadlines?","Is distance or travel a problem for meetings?","Do some clubs have no leader ready for next year?"],
  O:["Which areas in our zone have no Lions club?","Which joint projects are too big for one club?","Can strong clubs mentor weak ones?","Which officials, colleges or companies could support zone programmes?","Which district trainings are we not using yet?","How can we give clubs public recognition?"],
- T:["Which clubs may close this year?","Which clubs ignore zone calls?","Is there rivalry or dispute between clubs?","Are members leaving faster than new ones join?","Are other organisations drawing our volunteers?","Which zone events have weak attendance?"]}},
+ T:["Which clubs may close this year?","Which clubs ignore zone calls?","Is there rivalry or dispute between clubs?","Are members leaving faster than new ones join?","Are other organisations drawing our volunteers?","Which zone events fall flat?"]}},
 region:{label:"Region",unit:"region",nameLab:"Region name or number",
  nums:[["zones","Zones in the region"],["clubs","Clubs in the region"],["strong","Clubs doing well"],["weak","Clubs that need help"],["mstart","Members at start of year"],["mnow","Members today"],["newc","New clubs started this year"],["closed","Clubs closed this year"],["trained","Officers trained this year"]],
  chg:[["mstart","mnow","Members"]],
@@ -338,7 +338,7 @@ function inout(b,u){return BX[b].sub}
 function XL(x){return x==="i"?"Internal":x==="e"?"External":""}
 function I(q,t,e,s){return{q:q,t:t,e:e,s:String(s)}}
 var EX={
-club:{info:{name:"EXAMPLE: Lions Club of Sample Town",year:"2026-27",by:"President, Secretary, Treasurer and 3 members",date:"2026-12-08",goals:"Add 8 new members\nRun 4 service projects\nBring meeting attendance above 60%"},
+club:{info:{name:"EXAMPLE: Lions Club of Sample Town",year:"2026-27",by:"President, Secretary, Treasurer and 3 members",date:"2026-12-08",goals:"Add 8 new members\nRun 4 service projects\nKeep every member who joined this year"},
  nums:{start:"28",joined:"6",left:"9",now:"25",meet:"10",proj:"5",helped:"1200",raised:"85000",lcif:"500"},
  items:{S:[I("Which projects are we proud of, the ones people know us for?","Our monthly eye check-up camp is well known in the town","Run for 8 years, about 150 people each time",5),I("","Treasurer keeps clear accounts and reports on time","Audited every year",3),I("What skills do we have in the club (doctors, teachers, business, technology)?","Two doctors and a teacher help every camp","",4)],
  W:[I("Are members leaving each year? Why?","9 members left this year, mostly saying meetings felt long","9 of 28",5),I("Do a few people do most of the work?","Five people do almost all project work","",4),I("","New members are not given any role in the first year","",3)],
@@ -354,7 +354,7 @@ zone:{info:{name:"EXAMPLE: Zone 3",year:"2026-27",by:"Zone Chair and 4 club pres
  acts:[{w:"Pair each weak club with a strong club mentor",o:"Zone Chair",d:"2027-01-15",h:"Both weak clubs have met their mentor twice"},{w:"Plan a second joint project for World Sight Day",o:"Strong Club President",d:"2027-03-15",h:"Project held with at least 3 clubs"}]},
 region:{info:{name:"EXAMPLE: Region 2",year:"2026-27",by:"Region Chair and 3 zone chairs",date:"2026-12-08",goals:"Every zone has an active chair\nTrain 60 officers\nStart 2 new clubs"},
  nums:{zones:"4",clubs:"22",strong:"7",weak:"6",mstart:"520",mnow:"505",newc:"1",closed:"1",trained:"35"},
- items:{S:[I("Which zones do best, and why?","Zone 3 has the best attendance because its chair visits every club","",4),I("Are there projects that clubs from many zones join?","Two zones ran a joint blood donation drive last year","180 units collected",3)],
+ items:{S:[I("Which zones do best, and why?","Zone 3 has the most active clubs because its chair visits every club","",4),I("Are there projects that clubs from many zones join?","Two zones ran a joint blood donation drive last year","180 units collected",3)],
  W:[I("Which zones have no active chair?","Zone 4 has had no active chair since September","",5),I("Does training reach every club?","Only 9 of 22 clubs sent anyone to training","",4)],
  O:[I("Can the best practices of strong zones be shared?","Zone 3's visit method can be copied in other zones","",4),I("Which towns and areas have no Lions?","Two towns in the north have no club","",4)],
  T:[I("Are leaders getting tired or burning out?","Two zone chairs say they may step back","",4),I("Which zones are slipping below the minimum members?","One zone is close to the minimum","",3)]},
@@ -412,7 +412,7 @@ function renderBoxes(){
 }
 document.addEventListener("toggle",function(e){var t=e.target;if(t.classList&&t.classList.contains("box")&&openB)openB[t.dataset.b]=t.open},true);
 window.addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})});
-var COMMON={roles:"A leader (keeps to time and makes sure quiet people speak), a writer (types the points), and a numbers person (brings the figures for Step 2).",bring:"Last year's reports, the member list, the attendance record, the list of projects done, and the money statement.",agenda:["0 to 10 minutes: welcome. Read the goals aloud. Fill Steps 1 and 2 with the real numbers.","10 to 50 minutes: Step 3. About 10 minutes for each of the four boxes. Everyone speaks; the writer types one point per row. For a 60 minute meeting, give each box 7 minutes.","50 to 65 minutes: give each point a score from 1 to 5. Read the top priorities in Step 4 together.","65 to 85 minutes: Step 5. Turn the top points into 3 to 5 actions. Each action gets one name and one date.","85 to 90 minutes: agree the review date. Copy the summary or save the report."],rules:"Write facts, not blame. One point per row. If people disagree, give the point a lower score and move on."};
+var COMMON={roles:"A leader (keeps to time and makes sure quiet people speak), a writer (types the points), and a numbers person (brings the figures for Step 2).",bring:"Last year's reports, the member list, the list of projects done, and the money statement.",agenda:["0 to 10 minutes: welcome. Read the goals aloud. Fill Steps 1 and 2 with the real numbers.","10 to 50 minutes: Step 3. About 10 minutes for each of the four boxes. Everyone speaks; the writer types one point per row. For a 60 minute meeting, give each box 7 minutes.","50 to 65 minutes: give each point a score from 1 to 5. Read the top priorities in Step 4 together.","65 to 85 minutes: Step 5. Turn the top points into 3 to 5 actions. Each action gets one name and one date.","85 to 90 minutes: agree the review date. Copy the summary or save the report."],rules:"Write facts, not blame. One point per row. If people disagree, give the point a lower score and move on."};
 var HOW={
 club:{n:"6 to 10 people",who:[["President","leads the meeting and chairs the club Global Action Team"],["Immediate past president","mentors the team and is the club LCIF coordinator"],["First vice president","is the leadership chairperson"],["Secretary","brings the records, reports and district papers"],["Treasurer","brings the money figures"],["Membership, service and marketing chairpersons","know the members, the projects and the club's public image"],["Two or three members who are not on the board","include a newer member and, if you can, a younger or women member or your Leo advisor, so the club hears more than the officers"]]},
 zone:{n:"8 to 15 people",who:[["Zone chairperson","leads the meeting"],["Presidents and secretaries of the clubs in the zone","they know their clubs best"],["District membership, leadership and service coordinators (GMT, GLT, GST)","invite them for the last part, to offer help"]],tip:"You can hold this at your normal zone meeting or District Governor's Advisory Committee meeting."},
